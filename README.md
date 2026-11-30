@@ -37,35 +37,28 @@ Taula `articles` (un build): `id`, `titol`, `cos`, `usuari_id` (FK a `usuaris`, 
 
 Taula `article_personatge`: `article_id`, `personatge_id`, `posicio` (1..4). Clau primària `(article_id, posicio)` i clau única `(article_id, personatge_id)` per evitar personatges repetits. Les FK usen `CASCADE` en esborrar el build i `RESTRICT` en esborrar un personatge en ús.
 
-`config/backend_joan_diaz.sql` és l'esquema complet. `config/alter_backend_joan_diaz.sql` és la migració idempotent per a una BDD ja existent: afegeix columnes/taules, esborra els articles antics sense 4 personatges i després fa obligatòries `reaccio` i `rol`.
+`database/schema/backend_joan_diaz.sql` és l'esquema complet. `database/migrations/alter_backend_joan_diaz.sql` és la migració idempotent per a una BDD ja existent: afegeix columnes/taules, esborra els articles antics sense 4 personatges i després fa obligatòries `reaccio` i `rol`.
 
-## Posada en marxa
+## Posada en marxa (local)
 
-1. Arrenca Apache i MySQL des de XAMPP.
-2. Importa `config/backend_joan_diaz.sql` a phpMyAdmin. Si ja tenies la BDD del login, importa `config/alter_backend_joan_diaz.sql` (es pot executar diverses vegades).
-3. Comprova la connexió a `core/db_conn.php` (`root` sense contrasenya per defecte, BDD `backend_joan_diaz`).
-4. Registra un usuari des de `register.php`. Per accedir a l'administració, posa `admin = 1` a aquest usuari des de phpMyAdmin.
-5. Obre `personatges.php` amb aquest usuari i afegeix personatges. Pots escriure la ruta a mà o bé prémer «Examina els fitxers» i triar un PNG/WebP de màxim 2 MB: es guardarà a `img/personatges/<id_externo>.ext` (si el nom ja existeix, s'afegeix `_1`, `_2`...). Si hi ha fitxer triat, aquest substitueix la ruta escrita. Les carpetes d'assets ja existeixen.
-6. Obre `index.php` i crea builds amb «Nou build». Les vistes s'incrementen en obrir la fitxa i els likes es poden donar/treure des de la web; també es poden ajustar manualment des de phpMyAdmin si cal.
+1. Arrenca Apache i MySQL (XAMPP).
+2. Importa database/schema/backend_joan_diaz.sql a phpMyAdmin. Si ja tenies una BDD existent, importa les migracions de database/migrations/.
+3. Revisa la connexió a BD a pp/Core/db_conn.php o, preferiblement, configura .env amb DB_HOST, DB_PORT, DB_NAME, DB_USER, DB_PASS.
+4. Configura .env amb APP_URL i credencials OAuth si cal.
+5. Registra un usuari des de /register. Per accedir a l'administració, posa dmin = 1 a aquest usuari a la BDD.
+6. Obre /personatges amb un usuari admin i afegeix personatges. Les imatges es guarden a public/img/personatges/.
+7. Obre / i crea builds amb "Nou build".
 
-## Fitxers nous i modificats
+## Desplegament a cdmon
 
-| Fitxer | Funció |
-|---|---|
-| `config/backend_joan_diaz.sql`, `config/alter_backend_joan_diaz.sql` | Esquema complet i migració idempotent. |
-| `core/format.php` | Elements, rols, armes, etiqueta de rol i format de DPS. |
-| `Model/personatge.model.php` | Catàleg; només retorna personatges amb imatge per als formularis. |
-| `Model/article.model.php` | Filters, paginació, càrrega dels 4 personatges i transaccions d'escriptura. |
-| `Controller/Article/paginacio.controller.php` | Portada, filtres i paginació. |
-| `Controller/Article/article.controller.php` | Alta, edició i esborrat amb validació i PRG. |
-| `Controller/Article/build.controller.php`, `build_form.controller.php` | Ficha i formulari de builds. |
-| `Controller/Admin/personatges.controller.php` | Administració del catàleg (solo `admin = 1`). |
-| `view/Article/paginacio.php`, `build.php`, `formBuild.php` | Portada, ficha i formulari amb Tailwind. |
-| `view/Admin/personatges.php` | Taula i formulari del catàleg. |
-| `view/partials/site-header.php`, `site-footer.php` | Capçalera i peu compartits. |
-| `index.php`, `build.php`, `build_form.php`, `personatges.php` | Punts d'entrada. |
-| `Model/users.model.php`, `Controller/Users/*.php` | Correcció de placeholders duplicats i redireccions. |
-| `img/banners`, `img/events`, `img/icons`, `img/personatges` | Assets estàtics del disseny. |
+Consulta la guia completa a [docs/DESPLEGAMENT_CDMON.md](docs/DESPLEGAMENT_CDMON.md).
+
+Resum ràpid:
+- Pujar **tot el projecte** dins de /web/ (incloent endor/).
+- El .htaccess de l'arrel reescriu a public/ i bloqueja directoris sensibles.
+- Crear la BD al panell de cdmon i importar database/schema/backend_joan_diaz.cdmon.sql.
+- Configurar .env al servidor amb APP_URL, credencials BD i OAuth.
+- Actualitzar la callback OAuth a https://elteudomini.cat/oauth-callback.
 
 ## Seguretat i accessibilitat
 
