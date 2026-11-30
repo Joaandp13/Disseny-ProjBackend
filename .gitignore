@@ -1,3 +1,5 @@
 /vendor/
 /config/hybridauth.local.php
 .env
+/docs/
+!/docs/FASE1.md
