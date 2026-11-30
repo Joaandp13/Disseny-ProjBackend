@@ -1,25 +1,27 @@
-# Pràctica 04 — Archons Posts (builds de Genshin)
+# Archons Posts — Builds de Genshin
 
 **Autor:** Joan Diaz
 
-## Què s'ha fet
+## Descripció
 
-S'ha redissenyat la portada segons `accessible/index.html` (Tailwind CDN + `accessibility.css`) i s'ha convertit l'aplicació en una base de dades de **builds de 4 personatges**:
+Aplicació web per consultar i gestionar **builds de 4 personatges** de Genshin Impact. La portada mostra els builds amb banners i esdeveniments laterals, filtres, paginació i targetes amb la informació principal de cada build. L'aplicació inclou autenticació d'usuaris, OAuth social, likes/vistes persistents i un catàleg de personatges administrable.
 
-- **Portada (`index.php`):** banners i esdeveniments laterals, filtres funcionals i paginació de **5 builds per pàgina** (en lloc del «Load more» del disseny).
-- **Filtres:** títol, autor, reacció, rol i ordre (`likes`, `views`, `recent`). Els filtres es conserven en enllaçar a les altres pàgines.
-- **Targeta:** element deduït del personatge de la posició 1, 4 retrats amb el nom com a `alt`, rol, DPS compacte (`142000` → `142K`), reacció, autor, vistes i likes funcionals. El títol enllaça a `build.php`. Els likes són persistents per usuari autenticat (taula `article_likes`); els anònims són redirigits al login.
-- **Ficha (`build.php?id=...`):** mostra tots els camps de la targeta, els 4 personatges amb posició/element/arma/rareza i la descripció (`cos`). Només l'autor veu «Edita» i «Esborra».
-- **Formulari (`build_form.php`):** títol, descripció, reacció (obligatòria), rol, DPS enter i 4 personatges diferents. No es pot publicar si falta imatge, si un personatge no existeix o si es repeteix.
-- **Catàleg admin (`personatges.php`):** pantalla web per afegir/editar/esborrar personatges; només accessible amb `admin = 1`. La foto es pot escriure a mà o pujar amb el selector de fitxers (PNG/WebP, màx. 2 MB, desat a `img/personatges/<id_externo>.ext`). Un personatge en ús no es pot esborrar.
-- **Accés:** l'anònim veu tots els builds en lectura; l'usuari autenticat veu i gestiona només els seus. La propietat es comprova també a la SQL, no només a la interfície.
-- **Login, registre, recuperació, sessió de 40 minuts i cookie «Recorda'm»** mantinguts de la pràctica anterior, amb redireccions relatives a l'arrel de `/NF1/` corregides.
+## Funcionalitats
 
-No s'han afegit dades d'exemple: el catàleg i la llista de builds comencen buits.
+- **Portada:** llistat de builds amb banners i esdeveniments laterals, filtres funcionals i paginació. Els filtres s'actualitzen automàticament amb JavaScript (canvi en selectors i escriptura amb debounce als camps de text).
+- **Filtres:** títol, autor, reacció, rol i ordre (`likes`, `views`, `recent`). Els filtres es conserven en navegar per la paginació.
+- **Targeta de build:** element deduït del personatge de la posició 1, 4 retrats amb el nom com a `alt`, rol, DPS compacte (`142000` → `142K`), reacció, autor, vistes i likes. El títol enllaça a la fitxa del build.
+- **Fitxa del build:** mostra totes les dades de la targeta, els 4 personatges amb posició/element/arma/raresa i la descripció. Les vistes s'incrementen una vegada per sessió/build en obrir la fitxa.
+- **Likes:** persistents per usuari autenticat a la taula `article_likes`; el comptador `articles.likes` es sincronitza en cada toggle. Els usuaris anònims són redirigits al login en intentar fer like.
+- **CRUD de builds:** formulari per crear i editar builds amb títol, descripció, reacció obligatòria, rol, DPS enter i 4 personatges diferents. No es pot publicar si falta imatge, si un personatge no existeix o si es repeteix.
+- **Accés:** els usuaris anònims veuen tots els builds en lectura. Els usuaris autenticats veuen tots els builds i només poden editar/esborrar els seus propis. La propietat es comprova també al backend/SQL.
+- **Autenticació:** registre, login, logout, recuperació de contrasenya, sessió amb caducitat i cookie «Recorda'm».
+- **OAuth:** inici de sessió social amb GitHub i Discord mitjançant Hybridauth, amb configuració per variables d'entorn.
+- **Catàleg admin de personatges:** pantalla web per afegir/editar/esborrar personatges; només accessible amb `admin = 1`. La imatge es pot indicar per ruta manual o pujar amb selector de fitxers (PNG/WebP, màx. 2 MB, desada a `public/img/personatges/<id_externo>.<ext>`). Un personatge en ús no es pot esborrar.
 
 ## Base de dades
 
-Taula `usuaris`: `id`, `usermail`, `username`, `password`, `admin`, `remember_token`, `reset_token`, `reset_expiry`.
+Taula `usuaris`: `id`, `usermail`, `username`, `password`, `admin`, `remember_token`, `reset_token`, `reset_expiry`, i camps OAuth (`oauth_provider`, `oauth_uid`) segons migració.
 
 Taula `personatges` (catàleg reutilitzable):
 
@@ -33,35 +35,31 @@ Taula `personatges` (catàleg reutilitzable):
 | `rareza` | tinyint unsigned | només el número (4, 5...) |
 | `arma` | ENUM | `Sword`, `Claymore`, `Polearm`, `Bow`, `Catalyst` |
 
-Taula `articles` (un build): `id`, `titol`, `cos`, `usuari_id` (FK a `usuaris`, `ON DELETE SET NULL`), `reaccio`, `rol` (`main-dps`, `sub-dps`, `support`), `dps` (enter), `vistas`, `likes`, `created_at` (`DEFAULT CURRENT_TIMESTAMP`). **L'element no s'hi desa**: es calcula a la vista a partir del personatge 1. Les `vistas` s'incrementen en obrir la fitxa (una vegada per sessió/build). Els `likes` són persistents per usuari autenticat a `article_likes` (PK `article_id, usuari_id`, FKs CASCADE) i el comptador `articles.likes` es sincronitza en cada toggle.
+Taula `articles` (build): `id`, `titol`, `cos`, `usuari_id` (FK a `usuaris`, `ON DELETE SET NULL`), `reaccio`, `rol` (`main-dps`, `sub-dps`, `support`), `dps` (enter), `vistas`, `likes`, `created_at` (`DEFAULT CURRENT_TIMESTAMP`). L'element no s'emmagatzema: es dedueix del personatge de la posició 1.
 
-Taula `article_personatge`: `article_id`, `personatge_id`, `posicio` (1..4). Clau primària `(article_id, posicio)` i clau única `(article_id, personatge_id)` per evitar personatges repetits. Les FK usen `CASCADE` en esborrar el build i `RESTRICT` en esborrar un personatge en ús.
+Taula `article_personatge`: `article_id`, `personatge_id`, `posicio` (1..4). Clau primària `(article_id, posicio)` i clau única `(article_id, personatge_id)`. Les FK usen `CASCADE` en esborrar el build i `RESTRICT` en esborrar un personatge en ús.
 
-`database/schema/backend_joan_diaz.sql` és l'esquema complet. `database/migrations/alter_backend_joan_diaz.sql` és la migració idempotent per a una BDD ja existent: afegeix columnes/taules, esborra els articles antics sense 4 personatges i després fa obligatòries `reaccio` i `rol`.
+Taula `article_likes`: `article_id`, `usuari_id`, clau primària `(article_id, usuari_id)` i FKs amb `CASCADE`.
 
-## Posada en marxa (local)
+## Estructura
 
-1. Arrenca Apache i MySQL (XAMPP).
-2. Importa database/schema/backend_joan_diaz.sql a phpMyAdmin. Si ja tenies una BDD existent, importa les migracions de database/migrations/.
-3. Revisa la connexió a BD a pp/Core/db_conn.php o, preferiblement, configura .env amb DB_HOST, DB_PORT, DB_NAME, DB_USER, DB_PASS.
-4. Configura .env amb APP_URL i credencials OAuth si cal.
-5. Registra un usuari des de /register. Per accedir a l'administració, posa dmin = 1 a aquest usuari a la BDD.
-6. Obre /personatges amb un usuari admin i afegeix personatges. Les imatges es guarden a public/img/personatges/.
-7. Obre / i crea builds amb "Nou build".
+El projecte utilitza una estructura organitzada amb front controller i router simple:
 
-## Desplegament a cdmon
+- `public/`: document root, `index.php`, `.htaccess`, CSS, JS i imatges.
+- `app/`: nucli, controladors, models i llibreries.
+- `resources/views/`: vistes PHP.
+- `config/`: configuració d'aplicació, BD i OAuth.
+- `database/`: esquemes, migracions, scripts i dades.
+- `docs/`: documentació del projecte.
 
-Consulta la guia completa a [docs/DESPLEGAMENT_CDMON.md](docs/DESPLEGAMENT_CDMON.md).
+## Setup
 
-Resum ràpid:
-- Pujar **tot el projecte** dins de /web/ (incloent endor/).
-- El .htaccess de l'arrel reescriu a public/ i bloqueja directoris sensibles.
-
+- Cal extreure el ZIP de les imatges dels personatges a la carpeta `public/img/personatges/` (per exemple, el contingut de `genshin-impact-character-icons.zip` dins d'aquesta carpeta), de manera que les rutes d'imatge dels personatges quedin disponibles per l'aplicació.
 
 ## Seguretat i accessibilitat
 
-- Sentències preparades a totes les consultes; `ATTR_EMULATE_PREPARES = false`, de manera que cada placeholder named és únic.
+- Sentències preparades a totes les consultes; `ATTR_EMULATE_PREPARES = false`.
 - `htmlspecialchars()` en tota la sortida; `alt` amb el nom del personatge i elements decoratius amb `alt=""` / `aria-hidden`.
-- Enllaç «Skip to main content», `nav` amb `aria-label` diferents, `fieldset`/`legend`, `role="status"` per als missatges i Anells de focus visibles.
+- Enllaç «Skip to main content», navegació amb etiquetes accessibles, `fieldset`/`legend`, `role="status"` per als missatges i focus visible.
 - Confirmació JavaScript abans d'esborrar; patró PRG després de cada escriptura.
-- Totes les operacions d'edició d'un build porten `usuari_id` a la clàusula `WHERE`; el catàleg només el pot tocar un administrador.
+- Les operacions d'edició/esborrat de builds comproven la propietat amb `usuari_id`; el catàleg de personatges només el pot gestionar un administrador.
