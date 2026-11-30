@@ -5,7 +5,7 @@
  * Controlador de la portada. Aplica els filtres del formulari, prepara la
  * paginació (5 builds per pàgina) i decideix quines dades rep la vista:
  *  - anònim: tots els builds, només lectura;
- *  - autenticat: només els seus builds, amb opcions d'edició.
+ *  - autenticat: tots els builds; pot editar/esborrar només els seus.
  */
 require_once __DIR__ . '/../../../Core/auth.php';
 require_once __DIR__ . '/../../../Core/validacio.php';
@@ -14,7 +14,7 @@ require_once __DIR__ . '/../../../Models/article.model.php';
 
 iniciarSessio();
 
-$art_ppagina = 5;
+$art_ppagina = 6;
 $pagina = 1;
 $usuariId = idUsuariActual();
 $esAutenticat = $usuariId !== null;
@@ -50,7 +50,7 @@ $likedArticleIds = [];
 
 try {
     $model = new Article();
-    $total = $model->comptarArticles($filtres, $esAutenticat ? $usuariId : null);
+    $total = $model->comptarArticles($filtres);
 
     $total_pagines = max(1, (int) ceil($total / $art_ppagina));
     if ($pagina > $total_pagines) {
@@ -58,7 +58,7 @@ try {
     }
 
     $offset = ($pagina - 1) * $art_ppagina;
-    $articles = $model->returnPage($art_ppagina, $offset, $filtres, $esAutenticat ? $usuariId : null);
+    $articles = $model->returnPage($art_ppagina, $offset, $filtres);
     if ($esAutenticat && $articles !== []) {
         $likedArticleIds = $model->idsLikedPerUsuari(array_column($articles, 'id'), (int) $usuariId);
     }

@@ -74,7 +74,7 @@ $urlPagina = static function (int $numero) use ($queryBase): string {
 
         <?php if ($esAutenticat): ?>
             <div class="mb-3 flex items-center justify-end gap-3 text-xs text-gold">
-                <span><?php echo htmlspecialchars('Els teus builds · ' . nomUsuariActual(), ENT_QUOTES, 'UTF-8'); ?></span>
+                <span><?php echo htmlspecialchars('Hola, ' . nomUsuariActual(), ENT_QUOTES, 'UTF-8'); ?></span>
                 <a href="/build-form" class="rounded-full border border-gold px-4 py-1 hover:bg-gold hover:text-head focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-gold">Nou build</a>
             </div>
         <?php endif; ?>
@@ -86,7 +86,7 @@ $urlPagina = static function (int $numero) use ($queryBase): string {
         <?php endif; ?>
 
         <!-- Filtres funcionals (GET: conserven la paginació) -->
-        <form action="/" method="get" aria-label="Search builds" class="mb-4">
+        <form id="filters-form" action="/" method="get" aria-label="Search builds" class="mb-4">
             <fieldset class="grid w-full min-w-0 grid-cols-2 sm:grid-cols-[minmax(0,1.4fr)_minmax(0,1.4fr)_minmax(0,1.4fr)_minmax(0,1fr)_minmax(0,.8fr)] gap-3.5">
                 <legend class="sr-only">Filtra els builds per títol, autor, reacció, rol i ordre</legend>
 
@@ -208,8 +208,8 @@ $urlPagina = static function (int $numero) use ($queryBase): string {
                             </p>
                         </div>
 
-                        <?php if ($esAutenticat): ?>
-                            <!-- Només apareixen les accions dels builds propis -->
+                        <?php if ($esAutenticat && (int) ($article['usuari_id'] ?? 0) === (int) $usuariId): ?>
+                            <!-- Només l'autor pot editar/esborrar el seu build -->
                             <div class="relative z-10 flex items-center gap-3 border-t border-[#323a6b] pt-2 text-xs">
                                 <a href="/build-form?id=<?php echo (int) $article['id']; ?>" class="text-gold underline underline-offset-2">Edita</a>
                                 <form method="post" action="/" onsubmit="return confirm('Vols esborrar aquest build?');">
@@ -257,6 +257,29 @@ $urlPagina = static function (int $numero) use ($queryBase): string {
     </aside>
 </main>
 
+<script>
+  (function () {
+    var form = document.getElementById('filters-form');
+    if (!form) return;
+    var timer;
+    function submitFilters() {
+      // Reset to first page when filters change
+      var pageInputs = form.querySelectorAll('input[name="page"]');
+      pageInputs.forEach(function (el) { el.remove(); });
+      if (form.requestSubmit) form.requestSubmit();
+      else form.submit();
+    }
+    form.querySelectorAll('select').forEach(function (el) {
+      el.addEventListener('change', submitFilters);
+    });
+    form.querySelectorAll('input[type="text"]').forEach(function (el) {
+      el.addEventListener('input', function () {
+        clearTimeout(timer);
+        timer = setTimeout(submitFilters, 500);
+      });
+    });
+  })();
+</script>
 <?php require __DIR__ . '/../partials/site-footer.php'; ?>
 </body>
 </html>

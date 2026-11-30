@@ -13,6 +13,10 @@ if (is_file($autoload)) {
     require_once $autoload;
 }
 
+if (class_exists(Dotenv\Dotenv::class)) {
+    Dotenv\Dotenv::createImmutable(BASE_PATH)->safeLoad();
+}
+
 $method = $_SERVER['REQUEST_METHOD'] ?? 'GET';
 $uri = parse_url($_SERVER['REQUEST_URI'] ?? '/', PHP_URL_PATH) ?: '/';
 $uri = '/' . trim($uri, '/');

@@ -1,0 +1,31 @@
+<IfModule mod_rewrite.c>
+    RewriteEngine On
+    RewriteBase /
+
+    # Bloquejar fitxers sensibles
+    RewriteRule (^|/)\.env($|\.) - [F,L,NC]
+    RewriteRule (^|/)\.git(/|$) - [F,L,NC]
+
+    # Bloquejar directoris interns del projecte
+    RewriteRule (^|/)(app|config|database|resources|storage|vendor|docs|routes|accessible|bootstrap)(/|$) - [F,L,NC]
+
+    # Bloquejar fitxers de projecte a l'arrel
+    RewriteRule (^|/)(composer\.json|composer\.lock|README\.md|\.gitignore)(/|$) - [F,L,NC]
+
+    # Evitar bucles si ja apunta a public/
+    RewriteRule ^public/ - [L]
+
+    # Servir fitxers estàtics existents dins de public/
+    RewriteCond %{DOCUMENT_ROOT}/public%{REQUEST_URI} -f
+    RewriteRule ^(.*)$ public/$1 [L]
+
+    # La resta va al front controller
+    RewriteRule ^ public/index.php [L]
+</IfModule>
+
+# Protecció bàsica si mod_rewrite no està disponible
+<FilesMatch "(^\.env|^composer\.(json|lock)$|^\.gitignore$)">
+    <IfModule mod_authz_core.c>
+        Require all denied
+    </IfModule>
+</FilesMatch>

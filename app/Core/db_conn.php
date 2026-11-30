@@ -8,8 +8,15 @@ class Database
     public static function getConnexio(): PDO
     {
         if (self::$connexio === null) {
-            // Crida a la BDD amb el format que demana l'enunciat
-            self::$connexio = new PDO('mysql:host=localhost;dbname=backend_joan_diaz;charset=utf8mb4', 'root', '');
+            $host = (string) ($_ENV['DB_HOST'] ?? getenv('DB_HOST') ?: 'localhost');
+            $port = (string) ($_ENV['DB_PORT'] ?? getenv('DB_PORT') ?: '3306');
+            $name = (string) ($_ENV['DB_NAME'] ?? getenv('DB_NAME') ?: 'backend_joan_diaz');
+            $user = (string) ($_ENV['DB_USER'] ?? getenv('DB_USER') ?: 'root');
+            $pass = (string) ($_ENV['DB_PASS'] ?? getenv('DB_PASS') ?: '');
+            $charset = (string) ($_ENV['DB_CHARSET'] ?? getenv('DB_CHARSET') ?: 'utf8mb4');
+
+            $dsn = "mysql:host={$host};port={$port};dbname={$name};charset={$charset}";
+            self::$connexio = new PDO($dsn, $user, $pass);
 
             // Mostrar errors com a excepcions i retornar arrays associatius
             self::$connexio->setAttribute(PDO::ATTR_ERRMODE, PDO::ERRMODE_EXCEPTION);
