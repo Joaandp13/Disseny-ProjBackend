@@ -56,9 +56,7 @@ Consulta la guia completa a [docs/DESPLEGAMENT_CDMON.md](docs/DESPLEGAMENT_CDMON
 Resum ràpid:
 - Pujar **tot el projecte** dins de /web/ (incloent endor/).
 - El .htaccess de l'arrel reescriu a public/ i bloqueja directoris sensibles.
-- Crear la BD al panell de cdmon i importar database/schema/backend_joan_diaz.cdmon.sql.
-- Configurar .env al servidor amb APP_URL, credencials BD i OAuth.
-- Actualitzar la callback OAuth a https://elteudomini.cat/oauth-callback.
+
 
 ## Seguretat i accessibilitat
 
