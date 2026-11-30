@@ -52,6 +52,8 @@ El projecte utilitza una estructura organitzada amb front controller i router si
 - `database/`: esquemes, migracions, scripts i dades.
 - `docs/`: documentació del projecte.
 
+S'ha afegit un **router simple** (`public/index.php`) amb `.htaccess` per centralitzar les rutes, mantenir compatibilitat amb URLs antigues i permetre el desplegament en hosting compartit (com cdmon), on no es pot canviar el document root. A l'arrel s'inclou un `.htaccess` que redirigeix les peticions cap a `public/` i bloqueja l'accés web a directoris sensibles.
+
 ## Setup
 
 - Cal extreure el ZIP de les imatges dels personatges a la carpeta `public/img/personatges/` (per exemple, el contingut de `genshin-impact-character-icons.zip` dins d'aquesta carpeta), de manera que les rutes d'imatge dels personatges quedin disponibles per l'aplicació.
