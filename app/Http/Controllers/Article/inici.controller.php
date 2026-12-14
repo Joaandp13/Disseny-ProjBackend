@@ -24,11 +24,20 @@ $rolFiltre = textNet($_GET['rol'] ?? null);
 $orderFiltre = textNet($_GET['order'] ?? null);
 
 $filtres = [
-    'titol'   => textNet($_GET['titol'] ?? null),
-    'autor'   => textNet($_GET['autor'] ?? null),
+    'titol' => textNet($_GET['titol'] ?? null),
+    'autor' => textNet($_GET['autor'] ?? null),
     'reaccio' => textNet($_GET['reaccio'] ?? null),
-    'rol'     => in_array($rolFiltre, rolsPermesos(), true) ? $rolFiltre : '',
-    'order'   => in_array($orderFiltre, ['likes', 'views', 'recent'], true) ? $orderFiltre : 'likes',
+    'rol' => in_array($rolFiltre, rolsPermesos(), true) ? $rolFiltre : '',
+    'order' => in_array($orderFiltre, [
+        'likes',
+        'likes_asc',
+        'views',
+        'views_asc',
+        'recent',
+        'recent_asc',
+        'alpha_asc',
+        'alpha_desc',
+    ], true) ? $orderFiltre : 'likes',
 ];
 
 if (isset($_GET['page']) && is_string($_GET['page'])) {
@@ -67,4 +76,4 @@ try {
     posarFlash('error', 'No s\'han pogut carregar els builds.');
 }
 
-require __DIR__ . '/../../../../resources/views/Article/paginacio.php';
+require __DIR__ . '/../../../../resources/views/Article/inici.php';

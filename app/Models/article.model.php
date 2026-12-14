@@ -56,13 +56,18 @@ class Article
 
     /** Orde de la llista segons el selector «Order». */
     private function ordre(array $filtres): string
-    {
-        return match ($filtres['order'] ?? 'likes') {
-            'views'  => 'a.vistas DESC, a.id DESC',
-            'recent' => 'a.created_at DESC, a.id DESC',
-            default  => 'a.likes DESC, a.id DESC',
-        };
-    }
+{
+    return match ($filtres['order'] ?? 'likes') {
+        'likes_asc'  => 'a.likes ASC, a.id ASC',
+        'views'      => 'a.vistas DESC, a.id DESC',
+        'views_asc'  => 'a.vistas ASC, a.id ASC',
+        'recent'     => 'a.created_at DESC, a.id DESC',
+        'recent_asc' => 'a.created_at ASC, a.id ASC',
+        'alpha_asc'  => 'a.titol ASC, a.id ASC',
+        'alpha_desc' => 'a.titol DESC, a.id DESC',
+        default      => 'a.likes DESC, a.id DESC', // likes / likes_desc
+    };
+}
 
     /** Nombre de builds que compleixen els filtres (i l'autor, si escau). */
     public function comptarArticles(array $filtres, ?int $usuariId = null): int

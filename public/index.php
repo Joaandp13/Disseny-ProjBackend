@@ -26,7 +26,7 @@ if ($uri !== '/') {
 
 // Rutes simples: [mètode, ruta] => handler (relatiu a BASE_PATH)
 $routes = [
-    'GET /'                => 'app/Http/Controllers/Article/paginacio.controller.php',
+    'GET /'                => 'app/Http/Controllers/Article/inici.controller.php',
     'POST /'               => 'app/Http/Controllers/Article/article.controller.php',
     'GET /login'           => 'app/Http/Controllers/Users/login.controller.php',
     'POST /login'          => 'app/Http/Controllers/Users/login.controller.php',
