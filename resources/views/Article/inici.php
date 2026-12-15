@@ -176,10 +176,8 @@ $urlPagina = static function (int $numero) use ($queryBase): string {
                         <div class="relative">
                             <select id="f-order" name="order"
                                 class="w-full h-7 appearance-none pl-3 pr-7 text-xs rounded-full bg-pill text-[#2a2e4a] focus:outline-none focus-visible:ring-2 focus-visible:ring-gold focus-visible:ring-offset-2 focus-visible:ring-offset-bg">
-                                <option value="likes" <?php echo $filtres['order'] === 'likes' ? 'selected' : ''; ?>>Likes ↓</option>
-                                <option value="likes_asc" <?php echo $filtres['order'] === 'likes_asc' ? 'selected' : ''; ?>>Likes ↑</option>
-                                <option value="views" <?php echo $filtres['order'] === 'views' ? 'selected' : ''; ?>>Views ↓</option>
-                                <option value="views_asc" <?php echo $filtres['order'] === 'views_asc' ? 'selected' : ''; ?>>Views ↑</option>
+                                <select id="f-order" name="order"
+                                class="w-full h-7 appearance-none pl-3 pr-7 text-xs rounded-full bg-pill text-[#2a2e4a] focus:outline-none focus-visible:ring-2 focus-visible:ring-gold focus-visible:ring-offset-2 focus-visible:ring-offset-bg">
                                 <option value="recent" <?php echo $filtres['order'] === 'recent' ? 'selected' : ''; ?>>Date ↓</option>
                                 <option value="recent_asc" <?php echo $filtres['order'] === 'recent_asc' ? 'selected' : ''; ?>>Date ↑</option>
                                 <option value="alpha_asc" <?php echo $filtres['order'] === 'alpha_asc' ? 'selected' : ''; ?>>A-Z</option>
@@ -242,32 +240,6 @@ $urlPagina = static function (int $numero) use ($queryBase): string {
                                     <span aria-hidden="true" class="h-4 w-4 shrink-0 rounded-full bg-[#7a83b5]"></span>
                                     <span class="truncate"><span class="sr-only">Author:
                                         </span><?php echo htmlspecialchars((string) ($article['username'] ?? 'Usuari eliminat'), ENT_QUOTES, 'UTF-8'); ?></span>
-                                </p>
-                                <p class="flex shrink-0 items-center gap-3">
-                                    <span class="flex items-center gap-1">
-                                        <svg aria-hidden="true" focusable="false" viewBox="0 0 24 24" class="h-3.5 w-3.5"
-                                            fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
-                                            stroke-linejoin="round">
-                                            <path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12z" />
-                                            <circle cx="12" cy="12" r="3" />
-                                        </svg>
-                                        <span class="sr-only">Views: </span><?php echo (int) $article['vistas']; ?>
-                                    </span>
-                                    <?php $haDonatLike = in_array((int) $article['id'], $likedArticleIds ?? [], true); ?>
-                                <form method="post" action="/build-like" class="relative z-10 inline-flex">
-                                    <input type="hidden" name="id" value="<?php echo (int) $article['id']; ?>">
-                                    <input type="hidden" name="return"
-                                        value="<?php echo htmlspecialchars($urlPagina($pagina), ENT_QUOTES, 'UTF-8'); ?>">
-                                    <button type="submit"
-                                        class="flex items-center gap-1 rounded-sm hover:text-gold focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-gold"
-                                        aria-label="<?php echo $haDonatLike ? 'Treure like' : 'Donar like'; ?>"
-                                        aria-pressed="<?php echo $haDonatLike ? 'true' : 'false'; ?>">
-                                        <span aria-hidden="true"
-                                            class="block h-3.5 w-3.5 <?php echo $haDonatLike ? 'bg-gold' : 'bg-muted'; ?>"
-                                            style="-webkit-mask: url('/img/icons/heart.svg') center / contain no-repeat; mask: url('/img/icons/heart.svg') center / contain no-repeat;"></span>
-                                        <span class="sr-only">Likes: </span><?php echo (int) $article['likes']; ?>
-                                    </button>
-                                </form>
                                 </p>
                             </div>
 

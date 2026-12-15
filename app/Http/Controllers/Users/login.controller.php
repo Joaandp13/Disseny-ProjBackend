@@ -1,12 +1,8 @@
 <?php
-/**
- * Joan Diaz - Pràctica 04
- *
- * Controlador del formulari d'accés. Comprova l'usuari contra la BDD,
- * verifica la contrasenya encriptada i obre la sessió.
- */
+
 require_once __DIR__ . '/../../../Core/auth.php';
 require_once __DIR__ . '/../../../Core/validacio.php';
+require_once __DIR__ . '/../../../Core/recaptcha.php';
 require_once __DIR__ . '/../../../Models/users.model.php';
 
 iniciarSessio();
@@ -20,6 +16,7 @@ if (usuariAutenticat()) {
 $errors = [];
 $usuari = '';
 $recordar = false;
+$mostrarCaptcha = recaptchaRequerit();
 
 if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     $usuari = textNet($_POST['user'] ?? null);
@@ -28,14 +25,29 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
 
     if ($usuari === '' || $contrasenya === '') {
         $errors[] = 'Has d\'introduir el nom d\'usuari o correu i la contrasenya.';
-    } else {
+    }
+
+    // Si ja s'ha arribat al llindar, el captcha és obligatori en aquest intent.
+    if ($mostrarCaptcha && $errors === []) {
+        $tokenRecaptcha = is_string($_POST['g-recaptcha-response'] ?? null)
+            ? $_POST['g-recaptcha-response']
+            : '';
+        if (!verificarRecaptcha($tokenRecaptcha, $_SERVER['REMOTE_ADDR'] ?? null)) {
+            $errors[] = 'Completa el reCAPTCHA correctament.';
+        }
+    }
+
+    if ($errors === []) {
         try {
             $usuariTrobat = (new Users())->buscarPerIdentificador($usuari);
 
             // Missatge genèric per no revelar si el correu existeix o no.
             if ($usuariTrobat === false || !password_verify($contrasenya, (string) $usuariTrobat['password'])) {
+                $_SESSION['login_attempts'] = ((int) ($_SESSION['login_attempts'] ?? 0)) + 1;
+                $mostrarCaptcha = recaptchaRequerit();
                 $errors[] = 'El nom d\'usuari o la contrasenya no són correctes.';
             } else {
+                unset($_SESSION['login_attempts']);
                 iniciarSessioUsuari(
                     (int) $usuariTrobat['id'],
                     (string) $usuariTrobat['username'],

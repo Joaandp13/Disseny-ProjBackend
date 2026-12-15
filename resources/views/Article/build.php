@@ -100,20 +100,6 @@ $element = (string) ($article['element'] ?? '');
                 <span class="sr-only">Autor: </span>
                 <?php echo htmlspecialchars((string) ($article['username'] ?? 'Usuari eliminat'), ENT_QUOTES, 'UTF-8'); ?>
             </p>
-            <p class="flex items-center gap-4">
-                <span class="flex items-center gap-1">
-                    <svg aria-hidden="true" focusable="false" viewBox="0 0 24 24" class="h-4 w-4" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></svg>
-                    <span class="sr-only">Vistes: </span><?php echo (int) $article['vistas']; ?>
-                </span>
-                <form method="post" action="/build-like" class="inline-flex">
-                    <input type="hidden" name="id" value="<?php echo (int) $article['id']; ?>">
-                    <input type="hidden" name="return" value="<?php echo htmlspecialchars('/build?id=' . (int) $article['id'], ENT_QUOTES, 'UTF-8'); ?>">
-                    <button type="submit" class="flex items-center gap-1 rounded-sm hover:text-gold focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-gold" aria-label="<?php echo !empty($haDonatLike) ? 'Treure like' : 'Donar like'; ?>" aria-pressed="<?php echo !empty($haDonatLike) ? 'true' : 'false'; ?>">
-                        <span aria-hidden="true" class="block h-4 w-4 <?php echo !empty($haDonatLike) ? 'bg-gold' : 'bg-muted'; ?>" style="-webkit-mask: url('/img/icons/heart.svg') center / contain no-repeat; mask: url('/img/icons/heart.svg') center / contain no-repeat;"></span>
-                        <span class="sr-only">Likes: </span><?php echo (int) $article['likes']; ?>
-                    </button>
-                </form>
-            </p>
         </div>
 
         <?php if ($esPropietari): ?>

@@ -37,6 +37,9 @@ $flash = treureFlash();
             } }
         }
     </script>
+    <?php if (!empty($mostrarCaptcha) && recaptchaSiteKey() !== ''): ?>
+        <script src="https://www.google.com/recaptcha/api.js" async defer></script>
+    <?php endif; ?>
 </head>
 <body class="bg-bg text-white font-main min-h-screen flex flex-col items-center justify-center gap-6 p-6">
 
@@ -109,6 +112,13 @@ $flash = treureFlash();
                         <a href="/recuperar" class="text-gold underline underline-offset-2 hover:brightness-110">Has oblidat la contrasenya?</a>
                     </div>
                 </fieldset>
+
+                <?php if (!empty($mostrarCaptcha)): ?>
+                    <div class="mb-5">
+                        <p class="mb-3 ml-1 text-sm text-muted">Has superat el nombre d'intents permesos. Verifica que no ets un robot.</p>
+                        <div class="g-recaptcha" data-sitekey="<?php echo htmlspecialchars(recaptchaSiteKey(), ENT_QUOTES, 'UTF-8'); ?>" data-theme="dark"></div>
+                    </div>
+                <?php endif; ?>
 
                 <button type="submit" class="w-full h-12 text-base text-[#1B1B33] bg-gold rounded-full hover:brightness-110">LOG IN</button>
             </form>

@@ -29,15 +29,11 @@ $filtres = [
     'reaccio' => textNet($_GET['reaccio'] ?? null),
     'rol' => in_array($rolFiltre, rolsPermesos(), true) ? $rolFiltre : '',
     'order' => in_array($orderFiltre, [
-        'likes',
-        'likes_asc',
-        'views',
-        'views_asc',
         'recent',
         'recent_asc',
         'alpha_asc',
         'alpha_desc',
-    ], true) ? $orderFiltre : 'likes',
+    ], true) ? $orderFiltre : 'recent',
 ];
 
 if (isset($_GET['page']) && is_string($_GET['page'])) {
@@ -55,7 +51,6 @@ $queryBase = http_build_query(array_filter(
 
 $articles = [];
 $total_pagines = 1;
-$likedArticleIds = [];
 
 try {
     $model = new Article();
@@ -68,9 +63,6 @@ try {
 
     $offset = ($pagina - 1) * $art_ppagina;
     $articles = $model->returnPage($art_ppagina, $offset, $filtres);
-    if ($esAutenticat && $articles !== []) {
-        $likedArticleIds = $model->idsLikedPerUsuari(array_column($articles, 'id'), (int) $usuariId);
-    }
 } catch (PDOException $error) {
     error_log($error->getMessage());
     posarFlash('error', 'No s\'han pogut carregar els builds.');
