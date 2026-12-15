@@ -1,14 +1,4 @@
 <?php
-/**
- * Joan Diaz - PrÃ ctica 04
- *
- * Model de builds (articles). Cada build tÃ© exactament 4 personatges a la
- * taula de relaciÃ³. L'element de la targeta no Ã©s un camp: es calcula a la
- * vista a partir del personatge de la posiciÃ³ 1.
- *
- * Les operacions d'escriptura reben l'id de l'usuari autenticat per comprovar
- * la propietat tambÃ© a la BDD, no nomÃ©s al controlador.
- */
 require_once __DIR__ . '/../Core/db_conn.php';
 require_once __DIR__ . '/../Core/format.php';
 

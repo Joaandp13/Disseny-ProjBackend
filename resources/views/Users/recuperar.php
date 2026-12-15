@@ -1,8 +1,4 @@
 <?php
-/**
- * Joan Diaz - Pràctica 04
- * Vista per demanar i confirmar el restabliment de la contrasenya.
- */
 require_once __DIR__ . '/../../../app/Core/auth.php';
 
 // La vista només es carrega des del controlador.

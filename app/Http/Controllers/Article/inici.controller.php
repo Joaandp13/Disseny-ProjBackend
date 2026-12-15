@@ -1,12 +1,4 @@
 <?php
-/**
- * Joan Diaz - Pràctica 04
- *
- * Controlador de la portada. Aplica els filtres del formulari, prepara la
- * paginació (5 builds per pàgina) i decideix quines dades rep la vista:
- *  - anònim: tots els builds, només lectura;
- *  - autenticat: tots els builds; pot editar/esborrar només els seus.
- */
 require_once __DIR__ . '/../../../Core/auth.php';
 require_once __DIR__ . '/../../../Core/validacio.php';
 require_once __DIR__ . '/../../../Core/format.php';

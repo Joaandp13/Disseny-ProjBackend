@@ -1,10 +1,4 @@
 <?php
-/**
- * Joan Diaz - Pràctica 04
- *
- * Funcions de validació compartides per registre, login i recuperació.
- */
-
 /** Valida una adreça electrònica. */
 function correuValid(string $correu): bool
 {

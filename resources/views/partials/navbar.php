@@ -1,9 +1,4 @@
 <?php
-/**
- * Joan Diaz - Pràctica 04
- * Barra de navegació: mostra accés/registre als anònims i l'estat de
- * l'usuari (nom i tancament de sessió) als usuaris autenticats.
- */
 require_once __DIR__ . '/../../../app/Core/auth.php';
 
 $scriptDirectory = str_replace('\\', '/', dirname($_SERVER['SCRIPT_NAME'] ?? '/'));

@@ -1,17 +1,4 @@
 <?php
-/**
- * Joan Diaz - Pràctica 04
- *
- * Gestió de sessions i cookies d'autenticació.
- *
- * Criteri:
- *  - La sessió PHP desa l'estat de l'usuari (id, nom, activitat): és
- *    informació sensible i només la coneix el servidor.
- *  - La cookie "nf1_remember" és optativa (Recorda'm) i només conté un
- *    token aleatori opac; el token real es verifica contra la BDD.
- *  - El temps de vida és de 40 minuts d'inactivitat (2400 s).
- */
-
 /** Temps màxim d'inactivitat permès (40 minuts). */
 define('NF1_SESSIO_SEGONS', 2400);
 

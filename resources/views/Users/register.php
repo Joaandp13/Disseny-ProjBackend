@@ -1,10 +1,4 @@
 <?php
-/**
- * Joan Diaz - Pràctica 04
- *
- * Vista del registre. Manté els valors introduïts quan hi ha errors i
- * mostra els missatges en regions accessibles (role=alert).
- */
 require_once __DIR__ . '/../../../app/Core/auth.php';
 
 // La vista només es carrega des del controlador.

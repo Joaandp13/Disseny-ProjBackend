@@ -1,13 +1,4 @@
 <?php
-/**
- * Joan Diaz - Pràctica 04
- *
- * Pantalla d'administració del catàleg de personatges. Només hi pot accedir
- * un usuari amb sessió i admin = 1. Serveix per donar d'alta personatges i
- * les seves rutes d'imatge abans de poder publicar builds.
- *
- * Les escriptures fan PRG: després de POST redirigeixen a /personatges.
- */
 require_once __DIR__ . '/../../../Core/auth.php';
 require_once __DIR__ . '/../../../Core/validacio.php';
 require_once __DIR__ . '/../../../Core/format.php';

@@ -1,11 +1,4 @@
 <?php
-/**
- * Joan Diaz - Pràctica 04
- *
- * Funcions de presentació compartides per les vistes de builds.
- * L'element d'un build es dedueix sempre del personatge de la posició 1.
- */
-
 /** Elements vàlids, coincidents amb els fitxers img/icons/*_icon.webp. */
 function elementsPermesos(): array
 {

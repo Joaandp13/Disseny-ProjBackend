@@ -1,10 +1,4 @@
 <?php
-/**
- * Joan Diaz - Pràctica 04
- *
- * Formulari d'inserció d'articles. És un parcial inclòs per la vista de
- * paginació només quan hi ha un usuari autenticat.
- */
 if (realpath($_SERVER['SCRIPT_FILENAME'] ?? '') === __FILE__) {
     header('Location: /');
     exit;

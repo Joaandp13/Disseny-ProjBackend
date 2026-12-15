@@ -1,10 +1,4 @@
 <?php
-/**
- * Joan Diaz - Pràctica 04
- *
- * Model del catàleg de personatges. Un personatge es pot reutilitzar en
- * quants builds calgui; la relació amb posició 1..4 viu a article_personatge.
- */
 require_once __DIR__ . '/../Core/db_conn.php';
 
 class Personatge

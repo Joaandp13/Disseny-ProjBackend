@@ -1,14 +1,8 @@
 <?php
-/**
- * Joan Diaz - Pràctica 04
- *
- * Fitxa completa d'un build. Mostra tots els camps de la targeta i la
- * descripció (cos). Només l'autor veu les accions d'edició i esborrat.
- */
 require_once __DIR__ . '/../../../app/Core/auth.php';
 require_once __DIR__ . '/../../../app/Core/format.php';
 
-// La vista només es carrega des del controlador.
+// La vista nomÃ©s es carrega des del controlador.
 if (realpath($_SERVER['SCRIPT_FILENAME'] ?? '') === __FILE__) {
     header('Location: /');
     exit;
@@ -21,7 +15,7 @@ $element = (string) ($article['element'] ?? '');
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <title><?php echo htmlspecialchars((string) $article['titol'], ENT_QUOTES, 'UTF-8'); ?> · Archons Posts</title>
+    <title><?php echo htmlspecialchars((string) $article['titol'], ENT_QUOTES, 'UTF-8'); ?> Â· Archons Posts</title>
     <link rel="icon" href="/img/icons/alien-icon.svg" type="image/svg+xml">
     <link href="https://fonts.googleapis.com/css2?family=Lilita+One&family=Orbitron:wght@400;500&display=swap" rel="stylesheet">
     <script src="https://cdn.tailwindcss.com"></script>
@@ -40,7 +34,7 @@ $element = (string) ($article['element'] ?? '');
 </head>
 <body class="min-h-screen flex flex-col bg-bg text-white font-main">
 
-<a href="#main" class="skip-link">Vés al contingut principal</a>
+<a href="#main" class="skip-link">VÃ©s al contingut principal</a>
 
 <?php require __DIR__ . '/../partials/site-header.php'; ?>
 
@@ -65,7 +59,7 @@ $element = (string) ($article['element'] ?? '');
             </span>
             <span class="rounded-full bg-head px-2.5 py-0.5 text-gold">DPS <?php echo htmlspecialchars(formatDps((int) $article['dps']), ENT_QUOTES, 'UTF-8'); ?></span>
             <span class="rounded-full bg-head px-2.5 py-0.5 text-muted">
-                Reacció: <?php echo htmlspecialchars((string) $article['reaccio'], ENT_QUOTES, 'UTF-8'); ?>
+                ReacciÃ³: <?php echo htmlspecialchars((string) $article['reaccio'], ENT_QUOTES, 'UTF-8'); ?>
             </span>
         </p>
 
@@ -78,10 +72,10 @@ $element = (string) ($article['element'] ?? '');
                              alt="<?php echo htmlspecialchars((string) $personatge['nom'], ENT_QUOTES, 'UTF-8'); ?>"
                              class="mx-auto aspect-square w-full rounded-md object-cover">
                         <p class="mt-2 break-words"><?php echo htmlspecialchars((string) $personatge['nom'], ENT_QUOTES, 'UTF-8'); ?></p>
-                        <p class="text-muted">Posició <?php echo $index + 1; ?></p>
-                        <p class="text-muted"><?php echo htmlspecialchars(ucfirst((string) $personatge['element']) . ' · ' . (string) $personatge['arma'], ENT_QUOTES, 'UTF-8'); ?></p>
+                        <p class="text-muted">PosiciÃ³ <?php echo $index + 1; ?></p>
+                        <p class="text-muted"><?php echo htmlspecialchars(ucfirst((string) $personatge['element']) . ' Â· ' . (string) $personatge['arma'], ENT_QUOTES, 'UTF-8'); ?></p>
                         <p class="text-gold" aria-label="<?php echo (int) $personatge['rareza']; ?> estrelles">
-                            <?php echo str_repeat('★', (int) $personatge['rareza']); ?>
+                            <?php echo str_repeat('â˜…', (int) $personatge['rareza']); ?>
                         </p>
                     </li>
                 <?php endforeach; ?>
@@ -89,7 +83,7 @@ $element = (string) ($article['element'] ?? '');
         </section>
 
         <section aria-labelledby="description-heading" class="mt-6">
-            <h2 id="description-heading" class="mb-2 text-sm text-gold">Descripció del build</h2>
+            <h2 id="description-heading" class="mb-2 text-sm text-gold">DescripciÃ³ del build</h2>
             <p class="whitespace-pre-line text-sm leading-relaxed text-white">
                 <?php echo htmlspecialchars((string) $article['cos'], ENT_QUOTES, 'UTF-8'); ?>
             </p>
@@ -120,3 +114,4 @@ $element = (string) ($article['element'] ?? '');
 <?php require __DIR__ . '/../partials/site-footer.php'; ?>
 </body>
 </html>
+

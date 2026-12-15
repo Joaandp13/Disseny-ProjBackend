@@ -1,9 +1,4 @@
 <?php
-/**
- * Joan Diaz - Pràctica 04
- *
- * Controlador de la fitxa d'un build.
- */
 require_once __DIR__ . '/../../../Core/auth.php';
 require_once __DIR__ . '/../../../Core/format.php';
 require_once __DIR__ . '/../../../Models/article.model.php';

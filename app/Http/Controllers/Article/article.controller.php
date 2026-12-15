@@ -1,12 +1,4 @@
 <?php
-/**
- * Joan Diaz - Pràctica 04
- *
- * Controlador de les operacions d'escriptura de builds.
- * Només accepta POST d'usuaris autenticats i comprova la propietat a la BDD.
- * Valida els 4 personatges (diferents, existents i amb imatge) abans de desar.
- * Després de l'operació redirigeix (PRG) per evitar reenviaments.
- */
 require_once __DIR__ . '/../../../Core/auth.php';
 require_once __DIR__ . '/../../../Core/validacio.php';
 require_once __DIR__ . '/../../../Core/format.php';

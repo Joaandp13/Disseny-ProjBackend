@@ -58,3 +58,8 @@ tbody tr:focus-visible {
         scroll-behavior: auto !important;
     }
 }
+
+/* Menú d'usuari (details/summary): amaga el marcador per defecte. */
+.user-menu > summary::-webkit-details-marker {
+    display: none;
+}

@@ -1,11 +1,4 @@
 <?php
-/**
- * Joan Diaz - Pràctica 04
- *
- * Controlador del formulari de creació i edició de builds.
- * Només es pot editar un build propi. Les opcions de personatge són les del
- * catàleg que ja tenen imatge, perquè no es permet publicar recuadres buits.
- */
 require_once __DIR__ . '/../../../Core/auth.php';
 require_once __DIR__ . '/../../../Core/format.php';
 require_once __DIR__ . '/../../../Models/article.model.php';

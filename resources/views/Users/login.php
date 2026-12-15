@@ -1,11 +1,4 @@
 <?php
-/**
- * Joan Diaz - Pràctica 04
- *
- * Vista del formulari d'accés, adaptada del disseny accessible
- * (accessible/login.html) a PHP. Els errors es mostren en una regió
- * aria-live i els camps conserven el valor introduït.
- */
 require_once __DIR__ . '/../../../app/Core/auth.php';
 
 // La vista només es carrega des del controlador.

@@ -1,10 +1,4 @@
 <?php
-/**
- * Joan Diaz - Pràctica 04
- *
- * Controlador del registre. Valida les dades, comprova que l'usuari no
- * existeixi i desa la contrasenya encriptada amb password_hash().
- */
 require_once __DIR__ . '/../../../Core/auth.php';
 require_once __DIR__ . '/../../../Core/validacio.php';
 require_once __DIR__ . '/../../../Models/users.model.php';

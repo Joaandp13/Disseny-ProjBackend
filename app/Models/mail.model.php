@@ -47,11 +47,7 @@ function send_mail(): ?string
     }
 }
 
-/**
- * Joan Diaz - Pràctica 04
- * Envia l'enllaç de recuperació de contrasenya mitjançant PHPMailer.
- * Retorna null si s'ha enviat o el missatge d'error en cas contrari.
- */
+// Envia l'enllaç de recuperació de contrasenya i retorna null si s'ha enviat.
 function enviarCorreuRecuperacio(string $email, string $token): ?string
 {
     try {

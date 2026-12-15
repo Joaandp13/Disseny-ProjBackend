@@ -1,11 +1,4 @@
 <?php
-/**
- * Joan Diaz - Pràctica 04
- *
- * Recuperació de contrasenya (opcional de l'enunciat):
- * 1) es demana el correu i s'envia un token vàlid durant una hora;
- * 2) amb el token es defineix una contrasenya nova confirmada.
- */
 require_once __DIR__ . '/../../../Core/auth.php';
 require_once __DIR__ . '/../../../Core/validacio.php';
 require_once __DIR__ . '/../../../Models/users.model.php';

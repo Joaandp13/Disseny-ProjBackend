@@ -1,10 +1,4 @@
 <?php
-/**
- * Joan Diaz - Pràctica 04
- *
- * Pantalla d'administració del catàleg de personatges. Només accessible per
- * usuaris amb admin = 1. Les dades del formulari es reenvien al controlador.
- */
 require_once __DIR__ . '/../../../app/Core/auth.php';
 require_once __DIR__ . '/../../../app/Core/format.php';
 
@@ -15,7 +9,7 @@ if (realpath($_SERVER['SCRIPT_FILENAME'] ?? '') === __FILE__) {
 
 $flash = treureFlash();
 
-// Personatge en edició (si s'ha fet clic a «Edita») o formulari buit.
+// Personatge en ediciÃ³ (si s'ha fet clic a Â«EditaÂ») o formulari buit.
 $editant = null;
 foreach ($personatges as $personatge) {
     if ((int) $personatge['id'] === $idEditar) {
@@ -43,7 +37,7 @@ if ($editant !== null) {
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <title>Catàleg de personatges · Archons Posts</title>
+    <title>CatÃ leg de personatges Â· Archons Posts</title>
     <link rel="icon" href="/img/icons/alien-icon.svg" type="image/svg+xml">
     <link href="https://fonts.googleapis.com/css2?family=Lilita+One&family=Orbitron:wght@400;500&display=swap" rel="stylesheet">
     <script src="https://cdn.tailwindcss.com"></script>
@@ -62,7 +56,7 @@ if ($editant !== null) {
 </head>
 <body class="min-h-screen flex flex-col bg-bg text-white font-main">
 
-<a href="#main" class="skip-link">Vés al contingut principal</a>
+<a href="#main" class="skip-link">VÃ©s al contingut principal</a>
 
 <?php require __DIR__ . '/../partials/site-header.php'; ?>
 
@@ -73,15 +67,15 @@ if ($editant !== null) {
         </p>
     <?php endif; ?>
 
-    <h1 class="text-2xl sm:text-3xl text-gold">Catàleg de personatges</h1>
-    <p class="mt-1 text-sm text-muted">Afegeix la ruta de la imatge a cada personatge perquè es pugui fer servir en un build.</p>
+    <h1 class="text-2xl sm:text-3xl text-gold">CatÃ leg de personatges</h1>
+    <p class="mt-1 text-sm text-muted">Afegeix la ruta de la imatge a cada personatge perquÃ¨ es pugui fer servir en un build.</p>
 
     <div class="mt-6 grid gap-6 lg:grid-cols-[minmax(0,1fr)_340px]">
         <section aria-labelledby="catalog-heading" class="min-w-0">
             <h2 id="catalog-heading" class="sr-only">Llista de personatges</h2>
             <div class="overflow-x-auto rounded-xl border border-[#323a6b]">
                 <table class="w-full text-left text-xs">
-                    <caption class="sr-only">Personatges del catàleg amb la seva imatge, element, rareza i arma</caption>
+                    <caption class="sr-only">Personatges del catÃ leg amb la seva imatge, element, rareza i arma</caption>
                     <thead class="bg-head text-gold">
                         <tr>
                             <th scope="col" class="px-3 py-2">Imatge</th>
@@ -94,7 +88,7 @@ if ($editant !== null) {
                     </thead>
                     <tbody>
                         <?php if ($personatges === []): ?>
-                            <tr><td colspan="6" class="px-3 py-6 text-center text-muted">El catàleg encara està buit. Afegeix el primer personatge amb el formulari.</td></tr>
+                            <tr><td colspan="6" class="px-3 py-6 text-center text-muted">El catÃ leg encara estÃ  buit. Afegeix el primer personatge amb el formulari.</td></tr>
                         <?php endif; ?>
                         <?php foreach ($personatges as $personatge): ?>
                             <tr class="border-t border-[#323a6b]">
@@ -113,12 +107,12 @@ if ($editant !== null) {
                                     <span class="text-muted"><?php echo htmlspecialchars((string) $personatge['id_externo'], ENT_QUOTES, 'UTF-8'); ?></span>
                                 </td>
                                 <td class="px-3 py-2 text-muted"><?php echo htmlspecialchars(ucfirst((string) $personatge['element']), ENT_QUOTES, 'UTF-8'); ?></td>
-                                <td class="px-3 py-2 text-gold"><span class="sr-only"><?php echo (int) $personatge['rareza']; ?> estrelles</span><?php echo str_repeat('★', (int) $personatge['rareza']); ?></td>
+                                <td class="px-3 py-2 text-gold"><span class="sr-only"><?php echo (int) $personatge['rareza']; ?> estrelles</span><?php echo str_repeat('â˜…', (int) $personatge['rareza']); ?></td>
                                 <td class="px-3 py-2 text-muted"><?php echo htmlspecialchars((string) $personatge['arma'], ENT_QUOTES, 'UTF-8'); ?></td>
                                 <td class="px-3 py-2">
                                     <div class="flex items-center gap-3">
                                         <a href="/personatges?edit=<?php echo (int) $personatge['id']; ?>" class="text-gold underline underline-offset-2">Edita</a>
-                                        <form method="post" action="/personatges" onsubmit="return confirm('Vols esborrar aquest personatge del catàleg?');">
+                                        <form method="post" action="/personatges" onsubmit="return confirm('Vols esborrar aquest personatge del catÃ leg?');">
                                             <input type="hidden" name="action" value="delete">
                                             <input type="hidden" name="id" value="<?php echo (int) $personatge['id']; ?>">
                                             <button type="submit" class="text-[#e08a8a] underline underline-offset-2">Esborra</button>
@@ -165,7 +159,7 @@ if ($editant !== null) {
                     <input id="imatge_file" name="imatge_file" type="file" accept="image/png,image/webp"
                            aria-describedby="imatge-file-ajuda"
                            class="block w-full text-xs text-muted file:mr-3 file:rounded-full file:border file:border-gold file:bg-transparent file:px-3 file:py-1 file:text-gold file:hover:bg-gold file:hover:text-head focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-gold">
-                    <p id="imatge-file-ajuda" class="mt-1 text-[11px] text-muted">Només PNG o WebP, màxim 2 MB. Es desa a <code>img/personatges/&lt;id_extern&gt;.ext</code>. Si hi ha un fitxer triat, s'ignora la ruta escrita a mà.</p>
+                    <p id="imatge-file-ajuda" class="mt-1 text-[11px] text-muted">NomÃ©s PNG o WebP, mÃ xim 2 MB. Es desa a <code>img/personatges/&lt;id_extern&gt;.ext</code>. Si hi ha un fitxer triat, s'ignora la ruta escrita a mÃ .</p>
                 </div>
 
                 <?php if ($editant !== null && trim((string) $editant['imatge']) !== ''): ?>
@@ -203,10 +197,10 @@ if ($editant !== null) {
 
                 <div class="flex items-center gap-3 border-t border-[#323a6b] pt-3">
                     <button type="submit" class="rounded-full border border-gold px-4 py-1 text-xs text-gold hover:bg-gold hover:text-head focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-gold">
-                        <?php echo $editant !== null ? 'Desa els canvis' : 'Afegeix al catàleg'; ?>
+                        <?php echo $editant !== null ? 'Desa els canvis' : 'Afegeix al catÃ leg'; ?>
                     </button>
                     <?php if ($editant !== null): ?>
-                        <a href="/personatges" class="text-xs text-muted underline underline-offset-2">Cancel·la</a>
+                        <a href="/personatges" class="text-xs text-muted underline underline-offset-2">CancelÂ·la</a>
                     <?php endif; ?>
                 </div>
             </form>
@@ -217,3 +211,4 @@ if ($editant !== null) {
 <?php require __DIR__ . '/../partials/site-footer.php'; ?>
 </body>
 </html>
+

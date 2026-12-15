@@ -1,9 +1,5 @@
 <?php
-/**
- * Joan Diaz - Pràctica 04
- * Capçalera compartida per les pàgines de builds, adaptada del disseny
- * accessible/index.html. Els dos <nav> tenen aria-label diferent.
- */
+// Capçalera compartida: logo, navegació i menú d'usuari.
 require_once __DIR__ . '/../../../app/Core/auth.php';
 
 $autenticat = usuariAutenticat();
@@ -20,11 +16,37 @@ $autenticat = usuariAutenticat();
 
     <nav aria-label="Main navigation" class="justify-self-end text-sm flex items-center gap-2">
         <?php if ($autenticat): ?>
-            <span class="text-white hidden sm:inline"><?php echo htmlspecialchars('Hola, ' . nomUsuariActual(), ENT_QUOTES, 'UTF-8'); ?></span>
-            <?php if (esAdminActual()): ?>
-                <a href="/personatges" class="hover:underline">Personatges</a>
-            <?php endif; ?>
-            <a href="/logout" class="hover:underline">Logout</a>
+            <!-- Menú desplegable de l'usuari autenticat. -->
+            <details class="relative user-menu">
+                <summary class="list-none cursor-pointer flex items-center gap-2 text-white hover:underline rounded px-1 py-1"
+                         aria-haspopup="menu">
+                    <span><?php echo htmlspecialchars(nomUsuariActual(), ENT_QUOTES, 'UTF-8'); ?></span>
+                    <svg aria-hidden="true" focusable="false" viewBox="0 0 24 24" class="h-4 w-4 text-gold" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <path d="M6 9l6 6 6-6" />
+                    </svg>
+                </summary>
+
+                <ul class="absolute right-0 mt-2 min-w-48 rounded-lg border border-[#323a6b] bg-panel p-2 shadow-lg shadow-black/30 z-50"
+                    role="menu" aria-label="Menú d'usuari">
+                    <li role="none">
+                        <a role="menuitem" href="/perfil" class="block rounded-md px-3 py-2 text-white hover:bg-alt hover:no-underline">
+                            El meu perfil
+                        </a>
+                    </li>
+                    <?php if (esAdminActual()): ?>
+                        <li role="none">
+                            <a role="menuitem" href="/personatges" class="block rounded-md px-3 py-2 text-white hover:bg-alt hover:no-underline">
+                                Personatges
+                            </a>
+                        </li>
+                    <?php endif; ?>
+                    <li role="none" class="mt-1 border-t border-[#323a6b] pt-1">
+                        <a role="menuitem" href="/logout" class="block rounded-md px-3 py-2 text-white hover:bg-alt hover:no-underline">
+                            Tanca sessió
+                        </a>
+                    </li>
+                </ul>
+            </details>
         <?php else: ?>
             <a href="/login" class="hover:underline">Login</a> or <a href="/register" class="hover:underline">Register</a>
         <?php endif; ?>
