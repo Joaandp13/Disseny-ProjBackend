@@ -42,6 +42,8 @@ $routes = [
     'POST /build-form'     => 'app/Http/Controllers/Article/article.controller.php',
     'GET /personatges'     => 'app/Http/Controllers/Admin/personatges.controller.php',
     'POST /personatges'    => 'app/Http/Controllers/Admin/personatges.controller.php',
+    'GET /usuaris'         => 'app/Http/Controllers/Admin/usuaris.controller.php',
+    'POST /usuaris'        => 'app/Http/Controllers/Admin/usuaris.controller.php',
     'GET /oauth'           => 'app/Http/Controllers/Auth/oauth.controller.php',
     'GET /oauth-callback'  => 'app/Http/Controllers/Auth/oauth_callback.controller.php',
 ];
@@ -56,6 +58,7 @@ $legacyRedirects = [
     '/build.php'        => '/build' . (isset($_SERVER['QUERY_STRING']) && $_SERVER['QUERY_STRING'] !== '' ? '?' . $_SERVER['QUERY_STRING'] : ''),
     '/build_form.php'   => '/build-form' . (isset($_SERVER['QUERY_STRING']) && $_SERVER['QUERY_STRING'] !== '' ? '?' . $_SERVER['QUERY_STRING'] : ''),
     '/personatges.php'  => '/personatges',
+    '/usuaris.php'      => '/usuaris',
     '/oauth.php'        => '/oauth' . (isset($_SERVER['QUERY_STRING']) && $_SERVER['QUERY_STRING'] !== '' ? '?' . $_SERVER['QUERY_STRING'] : ''),
     '/oauth_callback.php' => '/oauth-callback' . (isset($_SERVER['QUERY_STRING']) && $_SERVER['QUERY_STRING'] !== '' ? '?' . $_SERVER['QUERY_STRING'] : ''),
 ];

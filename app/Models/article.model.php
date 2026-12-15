@@ -15,7 +15,7 @@ class Article
     /*Lectura                                                              */
     /* ------------------------------------------------------------------ */
 
-    /** Construeix la clÃ usula WHERE compartida per comptar i llistar. */
+    /** Construeix la clàusula WHERE compartida per comptar i llistar. */
     private function condicions(array $filtres, ?int $usuariId, array &$params): string
     {
         $where = [];
@@ -44,7 +44,7 @@ class Article
         return $where === [] ? '' : ' WHERE ' . implode(' AND ', $where);
     }
 
-    /** Orde de la llista segons el selector Â«OrderÂ». */
+    /** Orde de la llista segons el selector «Order». */
     private function ordre(array $filtres): string
     {
         return match ($filtres['order'] ?? 'recent') {
@@ -69,9 +69,9 @@ class Article
     }
 
     /**
-     * Retorna una pÃ gina de builds amb els seus 4 personatges ja carregats.
+     * Retorna una pàgina de builds amb els seus 4 personatges ja carregats.
      * Es fan dues consultes (builds i relacions) per evitar GROUP_CONCAT i
-     * mantenir l'ordre de posiciÃ³ 1..4 de cada build.
+     * mantenir l'ordre de posició 1..4 de cada build.
      */
     public function returnPage(int $limit, int $offset, array $filtres, ?int $usuariId = null): array
     {
@@ -117,7 +117,7 @@ class Article
         return $ambPersonatges[0];
     }
 
-    /** Afegeix a cada build la llista de personatges ordenada per posiciÃ³. */
+    /** Afegeix a cada build la llista de personatges ordenada per posició. */
     private function afegirPersonatges(array $articles): array
     {
         $ids = array_map(static fn(array $article): int => (int) $article['id'], $articles);
@@ -154,7 +154,7 @@ class Article
     /*Escriptura                                                           */
     /* ------------------------------------------------------------------ */
 
-    /** Insereix el build i les 4 relacions en una sola transacciÃ³. */
+    /** Insereix el build i les 4 relacions en una sola transacció. */
     public function insertarNouArticle(array $data, array $personatgeIds, int $usuariId): int
     {
         $this->db->beginTransaction();
@@ -184,7 +184,7 @@ class Article
 
     /**
      * Modifica un build i substitueix els seus 4 personatges.
-     * Si es passa $usuariId, nomÃ©s es modifica si l'usuari n'Ã©s l'autor.
+     * Si es passa $usuariId, només es modifica si l'usuari n'és l'autor.
      */
     public function modificarPerId(int $id, array $data, array $personatgeIds, ?int $usuariId = null): bool
     {

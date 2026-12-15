@@ -35,6 +35,11 @@ $autenticat = usuariAutenticat();
                     </li>
                     <?php if (esAdminActual()): ?>
                         <li role="none">
+                            <a role="menuitem" href="/usuaris" class="block rounded-md px-3 py-2 text-white hover:bg-alt hover:no-underline">
+                                Usuaris
+                            </a>
+                        </li>
+                        <li role="none">
                             <a role="menuitem" href="/personatges" class="block rounded-md px-3 py-2 text-white hover:bg-alt hover:no-underline">
                                 Personatges
                             </a>

@@ -17,6 +17,7 @@ Aplicació web per consultar i gestionar **builds de 4 personatges** de Genshin 
 - **Autenticació:** registre, inici de sessió, tancament de sessió, recuperació de contrasenya, sessió amb caducitat i cookie «Recorda'm». Després de 3 fallades d'inici de sessió es demana reCAPTCHA v2 i el token es valida al servidor contra Google.
 - **OAuth:** inici de sessió social amb GitHub i Discord mitjançant Hybridauth, configurat amb variables d'entorn.
 - **Catàleg admin de personatges:** pantalla web a `/personatges` per afegir, editar i esborrar personatges; només accessible amb `admin = 1`. La imatge es pot indicar per ruta manual o pujar amb el selector de fitxers (PNG/WebP, màx. 2 MB, desada a `img/personatges/<id_externo>.<ext>`). Un personatge en ús no es pot esborrar.
+- **Gestió d'usuaris (admin):** pantalla web a `/usuaris` amb el llistat d'usuaris (id, nom d'usuari, correu, OAuth, proveïdor i rol) i acció d'esborrar. Només accessible amb `admin = 1`. Un administrador no pot esborrar-se a si mateix ni esborrar altres administradors. En esborrar un usuari, les seves builds es conserven i l'autor passa a mostrar-se com a `Usuari eliminat`.
 
 ## Base de dades
 
@@ -137,8 +138,29 @@ DB_CHARSET=utf8mb4
 
 ## Seguretat i accessibilitat
 
-- Sentències preparades a totes les consultes; `ATTR_EMULATE_PREPARES = false`.
-- `htmlspecialchars()` a tota la sortida; `alt` amb el nom del personatge i elements decoratius amb `alt=""` / `aria-hidden`.
-- Enllaç «Skip to main content», navegació amb etiquetes accessibles, `fieldset`/`legend`, `role="status"` per als missatges i focus visible.
-- Confirmació JavaScript abans d'esborrar; patró PRG després de cada escriptura.
-- Les operacions d'edició i esborrat de builds comproven la propietat amb `usuari_id`; el catàleg de personatges només el pot gestionar un administrador.
+### Configuració del servidor (`.htaccess`)
+
+- **`.htaccess` (arrel):** centralitza l'entrada de l'aplicació i evita l'exposició de fitxers interns.
+  - Redirigeix les peticions cap a `public/` i serveix fitxers estàtics existents des de `public/`.
+  - Bloqueja l'accés a fitxers sensibles: `.env` (i variants) i el directori `.git/`.
+  - Bloqueja l'accés web a directoris interns del projecte: `app/`, `config/`, `database/`, `resources/`, `storage/`, `vendor/`, `docs/`, `routes/`, `accessible/` i `bootstrap/`.
+  - Bloqueja fitxers de projecte a l'arrel: `composer.json`, `composer.lock`, `README.md` i `.gitignore`.
+  - Si una petició no correspon a un fitxer estàtic de `public/`, la deriva al front controller `public/index.php`.
+  - Inclou una protecció bàsica amb `<FilesMatch>` per denegar `.env`, `composer.*` i `.gitignore` quan `mod_rewrite` no està disponible.
+- **`public/.htaccess`:** si el recurs demanat no existeix com a fitxer o directori, reescriu la petició a `public/index.php` (router frontal).
+
+### Aplicació
+
+- **Base de dades:** totes les consultes es fan amb sentències preparades PDO (`prepare`/`execute`) i `ATTR_EMULATE_PREPARES = false`.
+- **Sortida HTML:** s'escapa la sortida amb `htmlspecialchars()`; les imatges tenen `alt` descriptiu i els elements decoratius fan servir `alt=""` / `aria-hidden`.
+- **Contrasenyes:** s'emmagatzemen amb `password_hash()` i es verifiquen amb `password_verify()`.
+- **Sessions:** cookie de sessió amb `httponly`, `SameSite=Lax` i `secure` quan la connexió és HTTPS; regeneració d'ID de sessió (`session_regenerate_id(true)`) en iniciar sessió; caducitat per inactivitat (40 minuts).
+- **Recorda'm:** cookie opcional amb token aleatori opac; a la base de dades només es desa el hash del token.
+- **reCAPTCHA:** després de 3 intents fallits d'inici de sessió es demana reCAPTCHA v2 i el token es valida al servidor.
+- **Control d'accés:** comprovació d'usuari autenticat a les rutes protegides, comprovació d'administrador (`admin = 1`) per a `/personatges` i `/usuaris`, i comprovació de propietat (`usuari_id`) en editar/esborrar builds. Un administrador no pot esborrar-se a si mateix ni esborrar altres administradors.
+- **Flux de formularis:** patró PRG després d'operacions d'escriptura i confirmació JavaScript abans d'esborrar.
+- **Credencials:** claus i dades sensibles es configuren al fitxer `.env` (exclòs del control de versions).
+
+### Accessibilitat
+
+- Enllaç «Skip to main content», navegació amb etiquetes accessibles, `fieldset`/`legend`, missatges amb `role="status"`/`role="alert"` i indicadors de focus visible.

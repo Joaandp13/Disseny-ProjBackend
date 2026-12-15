@@ -59,6 +59,16 @@ class Users
         return $stmt->rowCount() > 0;
     }
 
+    // Retorna la llista d'usuaris per al panell d'administració.
+    public function llistarTots(): array
+    {
+        return $this->db->query(
+            'SELECT id, usermail, username, admin, oauth_provider
+             FROM usuaris
+             ORDER BY id DESC'
+        )->fetchAll();
+    }
+
     // Retorna les dades del perfil de l'usuari autenticat.
     public function buscarPerId(int $id): array|false
     {
@@ -106,6 +116,14 @@ class Users
             'id' => $id,
         ]);
         return $stmt->rowCount() >= 0;
+    }
+
+    // Esborra un usuari. Les seves builds es conserven (articles.usuari_id passa a NULL per FK).
+    public function esborrar(int $id): bool
+    {
+        $stmt = $this->db->prepare('DELETE FROM usuaris WHERE id = :id');
+        $stmt->execute(['id' => $id]);
+        return $stmt->rowCount() > 0;
     }
 
     // Desa el hash del token de la cookie "Recorda'm".

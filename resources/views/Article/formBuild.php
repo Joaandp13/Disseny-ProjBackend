@@ -2,7 +2,7 @@
 require_once __DIR__ . '/../../../app/Core/auth.php';
 require_once __DIR__ . '/../../../app/Core/format.php';
 
-// La vista nomÃ©s es carrega des del controlador.
+// La vista només es carrega des del controlador.
 if (realpath($_SERVER['SCRIPT_FILENAME'] ?? '') === __FILE__) {
     header('Location: /');
     exit;
@@ -40,7 +40,7 @@ $personatgesTriadors = array_pad(array_slice($personatgesTriadors, 0, 4), 4, 0);
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <title><?php echo $edicio ? 'Edita el build' : 'Nou build'; ?> Â· Archons Posts</title>
+    <title><?php echo $edicio ? 'Edita el build' : 'Nou build'; ?> · Archons Posts</title>
     <link rel="icon" href="/img/icons/alien-icon.svg" type="image/svg+xml">
     <link href="https://fonts.googleapis.com/css2?family=Lilita+One&family=Orbitron:wght@400;500&display=swap" rel="stylesheet">
     <script src="https://cdn.tailwindcss.com"></script>
@@ -59,7 +59,7 @@ $personatgesTriadors = array_pad(array_slice($personatgesTriadors, 0, 4), 4, 0);
 </head>
 <body class="min-h-screen flex flex-col bg-bg text-white font-main">
 
-<a href="#main" class="skip-link">VÃ©s al contingut principal</a>
+<a href="#main" class="skip-link">Vés al contingut principal</a>
 
 <?php require __DIR__ . '/../partials/site-header.php'; ?>
 
@@ -79,21 +79,21 @@ $personatgesTriadors = array_pad(array_slice($personatgesTriadors, 0, 4), 4, 0);
         <?php endif; ?>
 
         <div>
-            <label for="titol" class="block mb-1 text-sm text-gold">TÃ­tol</label>
+            <label for="titol" class="block mb-1 text-sm text-gold">Títol</label>
             <input id="titol" name="titol" type="text" maxlength="50" required
                    value="<?php echo htmlspecialchars((string) $valors['titol'], ENT_QUOTES, 'UTF-8'); ?>"
                    class="w-full h-9 rounded-lg bg-field px-3 text-sm text-white placeholder:text-muted focus:outline-none focus-visible:ring-2 focus-visible:ring-gold">
         </div>
 
         <div>
-            <label for="cos" class="block mb-1 text-sm text-gold">DescripciÃ³ del build</label>
+            <label for="cos" class="block mb-1 text-sm text-gold">Descripció del build</label>
             <textarea id="cos" name="cos" rows="6" required
                       class="w-full rounded-lg bg-field px-3 py-2 text-sm text-white placeholder:text-muted focus:outline-none focus-visible:ring-2 focus-visible:ring-gold"><?php echo htmlspecialchars((string) $valors['cos'], ENT_QUOTES, 'UTF-8'); ?></textarea>
         </div>
 
         <div class="grid gap-5 sm:grid-cols-2">
             <div>
-                <label for="reaccio" class="block mb-1 text-sm text-gold">ReacciÃ³</label>
+                <label for="reaccio" class="block mb-1 text-sm text-gold">Reacció</label>
                 <input id="reaccio" name="reaccio" type="text" maxlength="50" required placeholder="HyperBloom..."
                        value="<?php echo htmlspecialchars((string) $valors['reaccio'], ENT_QUOTES, 'UTF-8'); ?>"
                        class="w-full h-9 rounded-lg bg-field px-3 text-sm text-white placeholder:text-muted focus:outline-none focus-visible:ring-2 focus-visible:ring-gold">
@@ -119,7 +119,7 @@ $personatgesTriadors = array_pad(array_slice($personatgesTriadors, 0, 4), 4, 0);
 
         <fieldset>
             <legend class="mb-2 text-sm text-gold">4 personatges (diferents)</legend>
-            <p class="mb-3 text-xs text-muted">NomÃ©s apareixen els personatges del catÃ leg que ja tenen imatge. Pots afegir-ne mÃ©s des de la pantalla d'administraciÃ³.</p>
+            <p class="mb-3 text-xs text-muted">Només apareixen els personatges del catàleg que ja tenen imatge. Pots afegir-ne més des de la pantalla d'administració.</p>
             <div class="grid gap-4 sm:grid-cols-2">
                 <?php for ($i = 0; $i < 4; $i++): ?>
                     <div>
@@ -129,7 +129,7 @@ $personatgesTriadors = array_pad(array_slice($personatgesTriadors, 0, 4), 4, 0);
                             <option value="">Tria un personatge...</option>
                             <?php foreach ($personatges as $personatge): ?>
                                 <option value="<?php echo (int) $personatge['id']; ?>" <?php echo $personatgesTriadors[$i] === (int) $personatge['id'] ? 'selected' : ''; ?>>
-                                    <?php echo htmlspecialchars((string) $personatge['nom'], ENT_QUOTES, 'UTF-8'); ?> Â· <?php echo htmlspecialchars(ucfirst((string) $personatge['element']) . ' Â· ' . (string) $personatge['arma'], ENT_QUOTES, 'UTF-8'); ?>
+                                    <?php echo htmlspecialchars((string) $personatge['nom'], ENT_QUOTES, 'UTF-8'); ?> · <?php echo htmlspecialchars(ucfirst((string) $personatge['element']) . ' · ' . (string) $personatge['arma'], ENT_QUOTES, 'UTF-8'); ?>
                                 </option>
                             <?php endforeach; ?>
                         </select>
@@ -142,7 +142,7 @@ $personatgesTriadors = array_pad(array_slice($personatgesTriadors, 0, 4), 4, 0);
             <button type="submit" class="rounded-full border border-gold px-5 py-1.5 text-sm text-gold hover:bg-gold hover:text-head focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-gold">
                 <?php echo $edicio ? 'Desa els canvis' : 'Publica el build'; ?>
             </button>
-            <a href="<?php echo $edicio ? '/build?id=' . (int) $id : '/'; ?>" class="text-sm text-muted underline underline-offset-2 hover:text-gold">CancelÂ·la</a>
+            <a href="<?php echo $edicio ? '/build?id=' . (int) $id : '/'; ?>" class="text-sm text-muted underline underline-offset-2 hover:text-gold">Cancel·la</a>
         </div>
     </form>
 </main>

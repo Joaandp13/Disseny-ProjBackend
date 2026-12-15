@@ -2,7 +2,7 @@
 require_once __DIR__ . '/../../../app/Core/auth.php';
 require_once __DIR__ . '/../../../app/Core/format.php';
 
-// La vista nomÃ©s es carrega des del controlador.
+// La vista només es carrega des del controlador.
 if (realpath($_SERVER['SCRIPT_FILENAME'] ?? '') === __FILE__) {
     header('Location: /');
     exit;
@@ -10,7 +10,7 @@ if (realpath($_SERVER['SCRIPT_FILENAME'] ?? '') === __FILE__) {
 
 $flash = treureFlash();
 
-/** EnllaÃ§ a una pÃ gina de la paginaciÃ³ conservant els filtres actius. */
+/** Enllaç a una pàgina de la paginació conservant els filtres actius. */
 $urlPagina = static function (int $numero) use ($queryBase): string {
     return '/?' . ($queryBase !== '' ? $queryBase . '&' : '') . 'page=' . $numero;
 };
@@ -44,16 +44,16 @@ $urlPagina = static function (int $numero) use ($queryBase): string {
 
 <body class="min-h-screen flex flex-col bg-bg text-white font-main">
 
-    <a href="#main" class="skip-link">VÃ©s al contingut principal</a>
+    <a href="#main" class="skip-link">Vés al contingut principal</a>
 
     <?php require __DIR__ . '/../partials/site-header.php'; ?>
 
     <main id="main"
         class="flex-1 grid grid-cols-1 lg:grid-cols-[180px_minmax(0,1fr)_180px] xl:grid-cols-[240px_minmax(0,860px)_240px] justify-center items-start gap-7 xl:gap-8 px-4 xl:px-5 pt-8 pb-20">
 
-        <h1 class="sr-only">Archons Posts â€” base de dades de builds</h1>
+        <h1 class="sr-only">Archons Posts — base de dades de builds</h1>
 
-        <!-- Banners laterals (assets estÃ tics) -->
+        <!-- Banners laterals (assets estàtics) -->
         <aside aria-label="Current banners"
             class="grid grid-cols-1 sm:grid-cols-2 lg:flex lg:flex-col gap-4 lg:gap-7 lg:pt-16">
             <h2 class="col-span-full text-sm text-gold lg:-mb-2">Current Banners</h2>
@@ -87,11 +87,11 @@ $urlPagina = static function (int $numero) use ($queryBase): string {
                 </p>
             <?php endif; ?>
 
-            <!-- Filtres funcionals (GET: conserven la paginaciÃ³) -->
+            <!-- Filtres funcionals (GET: conserven la paginació) -->
             <form id="filters-form" action="/" method="get" aria-label="Search builds" class="mb-4">
                 <fieldset
                     class="grid w-full min-w-0 grid-cols-2 sm:grid-cols-[minmax(0,1.4fr)_minmax(0,1.4fr)_minmax(0,1.4fr)_minmax(0,1fr)_minmax(0,.8fr)] gap-3.5">
-                    <legend class="sr-only">Filtra els builds per tÃ­tol, autor, reacciÃ³, rol i ordre</legend>
+                    <legend class="sr-only">Filtra els builds per títol, autor, reacció, rol i ordre</legend>
 
                     <div>
                         <label for="f-title" class="block mb-0.5 text-xs text-gold">Title</label>
@@ -170,8 +170,8 @@ $urlPagina = static function (int $numero) use ($queryBase): string {
                             <select id="f-order" name="order"
                                 class="w-full h-7 appearance-none pl-3 pr-7 text-xs rounded-full bg-pill text-[#2a2e4a] focus:outline-none focus-visible:ring-2 focus-visible:ring-gold focus-visible:ring-offset-2 focus-visible:ring-offset-bg">
                                 class="w-full h-7 appearance-none pl-3 pr-7 text-xs rounded-full bg-pill text-[#2a2e4a] focus:outline-none focus-visible:ring-2 focus-visible:ring-gold focus-visible:ring-offset-2 focus-visible:ring-offset-bg">
-                                <option value="recent" <?php echo $filtres['order'] === 'recent' ? 'selected' : ''; ?>>Date â†“</option>
-                                <option value="recent_asc" <?php echo $filtres['order'] === 'recent_asc' ? 'selected' : ''; ?>>Date â†‘</option>
+                                <option value="recent" <?php echo $filtres['order'] === 'recent' ? 'selected' : ''; ?>>Date ↓</option>
+                                <option value="recent_asc" <?php echo $filtres['order'] === 'recent_asc' ? 'selected' : ''; ?>>Date ↑</option>
                                 <option value="alpha_asc" <?php echo $filtres['order'] === 'alpha_asc' ? 'selected' : ''; ?>>A-Z</option>
                                 <option value="alpha_desc" <?php echo $filtres['order'] === 'alpha_desc' ? 'selected' : ''; ?>>Z-A</option>
                             </select>
@@ -190,7 +190,7 @@ $urlPagina = static function (int $numero) use ($queryBase): string {
                 <?php if ($articles === []): ?>
                     <li class="col-span-full rounded-xl border border-[#323a6b] bg-panel p-6 text-center text-muted">
                         Encara no hi ha builds que compleixin els filtres.
-                        <?php if ($esAutenticat): ?>Crea'n un amb Â«Nou buildÂ».<?php endif; ?>
+                        <?php if ($esAutenticat): ?>Crea'n un amb «Nou build».<?php endif; ?>
                     </li>
                 <?php endif; ?>
 
@@ -236,7 +236,7 @@ $urlPagina = static function (int $numero) use ($queryBase): string {
                             </div>
 
                             <?php if ($esAutenticat && (int) ($article['usuari_id'] ?? 0) === (int) $usuariId): ?>
-                                <!-- NomÃ©s l'autor pot editar/esborrar el seu build -->
+                                <!-- Només l'autor pot editar/esborrar el seu build -->
                                 <div class="relative z-10 flex items-center gap-3 border-t border-[#323a6b] pt-2 text-xs">
                                     <a href="/build-form?id=<?php echo (int) $article['id']; ?>"
                                         class="text-gold underline underline-offset-2">Edita</a>
@@ -253,8 +253,8 @@ $urlPagina = static function (int $numero) use ($queryBase): string {
                 <?php endforeach; ?>
             </ul>
 
-            <!-- PaginaciÃ³ de 5 en 5 (en lloc del Â«Load moreÂ» del disseny) -->
-            <nav aria-label="PaginaciÃ³ de builds" class="mt-6 flex items-center justify-center gap-3 text-xs text-gold">
+            <!-- Paginació de 5 en 5 (en lloc del «Load more» del disseny) -->
+            <nav aria-label="Paginació de builds" class="mt-6 flex items-center justify-center gap-3 text-xs text-gold">
                 <?php if ($pagina > 1): ?>
                     <a href="<?php echo htmlspecialchars($urlPagina($pagina - 1), ENT_QUOTES, 'UTF-8'); ?>"
                         class="rounded-full border border-gold px-4 py-1 hover:bg-gold hover:text-head focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-gold">Anterior</a>
@@ -262,18 +262,18 @@ $urlPagina = static function (int $numero) use ($queryBase): string {
                     <span class="rounded-full border border-gold px-4 py-1 opacity-50">Anterior</span>
                 <?php endif; ?>
 
-                <span class="text-muted">PÃ gina <?php echo $pagina; ?> de <?php echo $total_pagines; ?></span>
+                <span class="text-muted">Pàgina <?php echo $pagina; ?> de <?php echo $total_pagines; ?></span>
 
                 <?php if ($pagina < $total_pagines): ?>
                     <a href="<?php echo htmlspecialchars($urlPagina($pagina + 1), ENT_QUOTES, 'UTF-8'); ?>"
-                        class="rounded-full border border-gold px-4 py-1 hover:bg-gold hover:text-head focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-gold">SegÃ¼ent</a>
+                        class="rounded-full border border-gold px-4 py-1 hover:bg-gold hover:text-head focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-gold">Següent</a>
                 <?php else: ?>
-                    <span class="rounded-full border border-gold px-4 py-1 opacity-50">SegÃ¼ent</span>
+                    <span class="rounded-full border border-gold px-4 py-1 opacity-50">Següent</span>
                 <?php endif; ?>
             </nav>
         </section>
 
-        <!-- Esdeveniments laterals (assets estÃ tics) -->
+        <!-- Esdeveniments laterals (assets estàtics) -->
         <aside aria-label="Active events"
             class="grid grid-cols-1 sm:grid-cols-2 lg:flex lg:flex-col gap-4 lg:gap-7 lg:pt-16">
             <h2 class="col-span-full text-sm text-gold lg:-mb-2">Active Events</h2>
