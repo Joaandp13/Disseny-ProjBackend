@@ -4,7 +4,7 @@
 require_once __DIR__ . '/../../../app/Core/auth.php';
 
 if (realpath($_SERVER['SCRIPT_FILENAME'] ?? '') === __FILE__) {
-    header('Location: /usuaris');
+    header('Location: ' . url('/usuaris'));
     exit;
 }
 
@@ -20,10 +20,10 @@ $idActual = (int) idUsuariActual();
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <title>Usuaris — Archons Posts</title>
-    <link rel="icon" href="/img/icons/alien-icon.svg" type="image/svg+xml">
+    <link rel="icon" href="<?php echo url('/img/icons/alien-icon.svg'); ?>" type="image/svg+xml">
     <link href="https://fonts.googleapis.com/css2?family=Lilita+One&family=Orbitron:wght@400;500&display=swap" rel="stylesheet">
     <script src="https://cdn.tailwindcss.com"></script>
-    <link rel="stylesheet" href="/css/accessibility.css">
+    <link rel="stylesheet" href="<?php echo url('/css/accessibility.css'); ?>">
     <script>
         tailwind.config = {
             theme: { extend: {
@@ -107,7 +107,7 @@ $idActual = (int) idUsuariActual();
                                 <?php if ($esAdmin || $esEllMateix): ?>
                                     <span class="text-xs text-muted"><?php echo $esEllMateix ? 'Tu' : 'Protegit'; ?></span>
                                 <?php else: ?>
-                                    <form method="post" action="/usuaris" onsubmit="return confirm('Vols esborrar aquest usuari? Les seves builds es conservaran com a &quot;Usuari eliminat&quot;.');">
+                                    <form method="post" action="<?php echo url('/usuaris'); ?>" onsubmit="return confirm('Vols esborrar aquest usuari? Les seves builds es conservaran com a &quot;Usuari eliminat&quot;.');">
                                         <input type="hidden" name="action" value="delete">
                                         <input type="hidden" name="id" value="<?php echo (int) $usuari['id']; ?>">
                                         <button type="submit" class="rounded-full border border-red-400 px-3 py-1 text-xs text-red-300 hover:bg-red-500/10">Esborra</button>
@@ -124,6 +124,6 @@ $idActual = (int) idUsuariActual();
 
 <?php require __DIR__ . '/../partials/site-footer.php'; ?>
 
-<script src="/js/user-menu.js"></script>
+<script src="<?php echo url('/js/user-menu.js'); ?>"></script>
 </body>
 </html>

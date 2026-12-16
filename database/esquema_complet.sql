@@ -1,19 +1,19 @@
 -- Joan Diaz - NF1
--- Esquema complet de la base de dades backendjoandiaz: estructura i dades de prova.
+-- Esquema complet de la base de dades backend_joan_diaz: estructura i dades de prova.
 -- Generat a partir del volcat de producció i dels usuaris de prova.
 --
 -- IMPORTANT:
 --  - Aquest fitxer és per crear la base de dades des de zero.
 --  - No executar-lo sobre una base de dades que ja conté dades llevat que
 --    vulguis recrear totes les taules i repetir els usuaris de prova.
---  - No inclou CREATE DATABASE perquè el distribuïdor no ho permet.
---  - S'ha conservat el charset/collation del volcat original, inclòs
---    utf8mb3_uca1400_ai_ci a article_personatge.
+--  - Inclou CREATE DATABASE per a XAMPP; en hosting compartit cal crear la BD
+--    a mà i eliminar aquesta línia.
+--  - Totes les taules fan servir utf8mb4 / utf8mb4_general_ci per evitar
+--    collations exclusives de MySQL 8 (p. ex. utf8mb3_uca1400_ai_ci).
 --  - Els 3 usuaris de prova tenen la contrasenya Passw0rd; sol_84 és
 --    administrador (admin = 1) i els altres dos són usuaris normals.
 
 SET SQL_MODE = "NO_AUTO_VALUE_ON_ZERO";
-START TRANSACTION;
 SET time_zone = "+00:00";
 
 /*!40101 SET @OLD_CHARACTER_SET_CLIENT=@@CHARACTER_SET_CLIENT */;
@@ -21,7 +21,11 @@ SET time_zone = "+00:00";
 /*!40101 SET @OLD_COLLATION_CONNECTION=@@COLLATION_CONNECTION */;
 /*!40101 SET NAMES utf8mb4 */;
 
-USE `backendjoandiaz`;
+CREATE DATABASE IF NOT EXISTS `backend_joan_diaz`
+    CHARACTER SET utf8mb4 COLLATE utf8mb4_general_ci;
+USE `backend_joan_diaz`;
+
+START TRANSACTION;
 
 -- --------------------------------------------------------
 
@@ -57,7 +61,7 @@ CREATE TABLE `article_personatge` (
   `article_id` int(11) NOT NULL,
   `personatge_id` int(11) NOT NULL,
   `posicio` tinyint(3) UNSIGNED NOT NULL
-) ENGINE=InnoDB DEFAULT CHARSET=utf8mb3 COLLATE=utf8mb3_uca1400_ai_ci;
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
 
 -- --------------------------------------------------------
 

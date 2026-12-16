@@ -196,7 +196,7 @@ function requerirUsuari(): void
     if (!usuariAutenticat()) {
         posarFlash('error', 'Has d\'iniciar sessió per realitzar aquesta acció.');
         // Les peticions es serveixen des de l'arrel de /NF1/, no des de view/ ni Controller/.
-        header('Location: /login');
+        header('Location: ' . url('/login'));
         exit;
     }
 }

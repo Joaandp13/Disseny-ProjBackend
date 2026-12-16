@@ -11,12 +11,12 @@ iniciarSessio();
 $usuariId = idUsuariActual();
 if ($usuariId === null) {
     posarFlash('error', 'Has d\'iniciar sessió per gestionar builds.');
-    header('Location: /login');
+    header('Location: ' . url('/login'));
     exit;
 }
 
 if ($_SERVER['REQUEST_METHOD'] !== 'POST') {
-    header('Location: /');
+    header('Location: ' . url('/'));
     exit;
 }
 
@@ -102,7 +102,7 @@ if ($errors === []) {
         if ($action === 'insert') {
             $idNou = $model->insertarNouArticle($dades, $personatgeIds, $usuariId);
             posarFlash('ok', 'Build publicat correctament.');
-            header('Location: /build?id=' . $idNou);
+            header('Location: ' . url('/build?id=' . $idNou));
             exit;
         }
 
@@ -110,7 +110,7 @@ if ($errors === []) {
             $actualitzat = $model->modificarPerId($id, $dades, $personatgeIds, $usuariId);
             if ($actualitzat) {
                 posarFlash('ok', 'Build modificat correctament.');
-                header('Location: /build?id=' . $id);
+                header('Location: ' . url('/build?id=' . $id));
                 exit;
             }
             $errors[] = 'No s\'ha trobat el build o no ets el seu autor.';
@@ -118,7 +118,7 @@ if ($errors === []) {
             $esborrat = $model->esborrarPerId($id, $usuariId);
             if ($esborrat) {
                 posarFlash('ok', 'Build esborrat correctament.');
-                header('Location: /');
+                header('Location: ' . url('/'));
                 exit;
             }
             $errors[] = 'No s\'ha trobat el build o no ets el seu autor.';
@@ -143,5 +143,5 @@ if ($errors !== []) {
 }
 
 $desti = $action === 'update' && $id > 0 ? '/build-form?id=' . $id : '/build-form';
-header('Location: ' . $desti);
+header('Location: ' . url($desti));
 exit;

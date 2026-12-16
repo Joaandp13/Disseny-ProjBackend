@@ -10,7 +10,7 @@ iniciarSessio();
 // Només els administradors poden gestionar usuaris.
 if (!esAdminActual()) {
     posarFlash('error', 'Només un administrador pot gestionar els usuaris.');
-    header('Location: /');
+    header('Location: ' . url('/'));
     exit;
 }
 

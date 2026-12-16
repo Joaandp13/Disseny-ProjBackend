@@ -20,6 +20,31 @@ if (class_exists(Dotenv\Dotenv::class)) {
 
 $method = $_SERVER['REQUEST_METHOD'] ?? 'GET';
 $uri = parse_url($_SERVER['REQUEST_URI'] ?? '/', PHP_URL_PATH) ?: '/';
+
+// El projecte pot estar a l'arrel o dins d'una carpeta qualsevol: treure el prefix.
+$scriptDir = str_replace('\\', '/', dirname($_SERVER['SCRIPT_NAME'] ?? '/'));
+$prefix = rtrim($scriptDir, '/');
+if (substr($prefix, -7) === '/public') {
+    $prefix = substr($prefix, 0, -7);
+}
+if ($prefix !== '' && $prefix !== '/' && strpos($uri, $prefix . '/') === 0) {
+    $uri = substr($uri, strlen($prefix));
+}
+
+if ($prefix === '/' || $prefix === '.') {
+    $prefix = '';
+}
+
+define('BASE_URL', $prefix);
+
+if (!function_exists('url')) {
+    function url(string $path = '/'): string
+    {
+        $path = '/' . ltrim($path, '/');
+        return (defined('BASE_URL') ? BASE_URL : '') . $path;
+    }
+}
+
 $uri = '/' . trim($uri, '/');
 if ($uri !== '/') {
     $uri = rtrim($uri, '/');
@@ -65,7 +90,7 @@ $legacyRedirects = [
 ];
 
 if (isset($legacyRedirects[$uri])) {
-    header('Location: ' . $legacyRedirects[$uri], true, 302);
+    header('Location: ' . url($legacyRedirects[$uri]), true, 302);
     exit;
 }
 

@@ -4,7 +4,7 @@ require_once __DIR__ . '/../../../app/Core/auth.php';
 require_once __DIR__ . '/../../../app/Core/format.php';
 
 if (realpath($_SERVER['SCRIPT_FILENAME'] ?? '') === __FILE__) {
-    header('Location: /');
+    header('Location: ' . url('/'));
     exit;
 }
 
@@ -39,10 +39,10 @@ if ($editant !== null) {
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <title>Catàleg de personatges · Archons Posts</title>
-    <link rel="icon" href="/img/icons/alien-icon.svg" type="image/svg+xml">
+    <link rel="icon" href="<?php echo url('/img/icons/alien-icon.svg'); ?>" type="image/svg+xml">
     <link href="https://fonts.googleapis.com/css2?family=Lilita+One&family=Orbitron:wght@400;500&display=swap" rel="stylesheet">
     <script src="https://cdn.tailwindcss.com"></script>
-    <link rel="stylesheet" href="/css/accessibility.css">
+    <link rel="stylesheet" href="<?php echo url('/css/accessibility.css'); ?>">
     <script>
         tailwind.config = {
             theme: { extend: {
@@ -112,8 +112,8 @@ if ($editant !== null) {
                                 <td class="px-3 py-2 text-muted"><?php echo htmlspecialchars((string) $personatge['arma'], ENT_QUOTES, 'UTF-8'); ?></td>
                                 <td class="px-3 py-2">
                                     <div class="flex items-center gap-3">
-                                        <a href="/personatges?edit=<?php echo (int) $personatge['id']; ?>" class="text-gold underline underline-offset-2">Edita</a>
-                                        <form method="post" action="/personatges" onsubmit="return confirm('Vols esborrar aquest personatge del catàleg?');">
+                                        <a href="<?php echo url('/personatges?edit=' . (int) $personatge['id']); ?>" class="text-gold underline underline-offset-2">Edita</a>
+                                        <form method="post" action="<?php echo url('/personatges'); ?>" onsubmit="return confirm('Vols esborrar aquest personatge del catàleg?');">
                                             <input type="hidden" name="action" value="delete">
                                             <input type="hidden" name="id" value="<?php echo (int) $personatge['id']; ?>">
                                             <button type="submit" class="text-[#e08a8a] underline underline-offset-2">Esborra</button>
@@ -129,7 +129,7 @@ if ($editant !== null) {
 
         <section aria-labelledby="form-heading" class="rounded-xl border border-[#323a6b] bg-panel p-5">
             <h2 id="form-heading" class="text-base text-gold"><?php echo $editant !== null ? 'Edita el personatge' : 'Afegeix un personatge'; ?></h2>
-            <form method="post" action="/personatges" enctype="multipart/form-data" class="mt-4 space-y-3 text-sm">
+            <form method="post" action="<?php echo url('/personatges'); ?>" enctype="multipart/form-data" class="mt-4 space-y-3 text-sm">
                 <input type="hidden" name="action" value="<?php echo $editant !== null ? 'update' : 'insert'; ?>">
                 <?php if ($editant !== null): ?>
                     <input type="hidden" name="id" value="<?php echo (int) $editant['id']; ?>">
@@ -201,7 +201,7 @@ if ($editant !== null) {
                         <?php echo $editant !== null ? 'Desa els canvis' : 'Afegeix al catàleg'; ?>
                     </button>
                     <?php if ($editant !== null): ?>
-                        <a href="/personatges" class="text-xs text-muted underline underline-offset-2">Cancel·la</a>
+                        <a href="<?php echo url('/personatges'); ?>" class="text-xs text-muted underline underline-offset-2">Cancel·la</a>
                     <?php endif; ?>
                 </div>
             </form>

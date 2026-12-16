@@ -16,7 +16,7 @@ $provider = (string) ($_GET['provider'] ?? $_SESSION['nf1_oauth_provider'] ?? ''
 
 if (!in_array($provider, $proveidorsPermesos, true)) {
     posarFlash('error', 'Proveïdor OAuth no vàlid.');
-    header('Location: /login');
+    header('Location: ' . url('/login'));
     exit;
 }
 unset($_SESSION['nf1_oauth_provider']);
@@ -36,14 +36,14 @@ try {
 
     if ($uid === '') {
         posarFlash('error', $provider . ' no ha retornat un identificador d\'usuari vàlid.');
-        header('Location: /login');
+        header('Location: ' . url('/login'));
         exit;
     }
 
     // GitHub puede no devolver email público; en ese caso hay que decidir política.
     if ($email === '') {
         posarFlash('error', $provider . ' no ha retornat el correu. Revisa la configuració de privacitat del teu compte.');
-        header('Location: /login');
+        header('Location: ' . url('/login'));
         exit;
     }
 
@@ -91,12 +91,12 @@ try {
     );
 
     posarFlash('ok', 'Sessió iniciada amb ' . $provider . '.');
-    header('Location: /');
+    header('Location: ' . url('/'));
     exit;
 
 } catch (Throwable $e) {
     error_log('OAuth callback error: ' . $e->getMessage());
     posarFlash('error', 'Error en autenticar amb ' . $provider . '.');
-    header('Location: /login');
+    header('Location: ' . url('/login'));
     exit;
 }

@@ -9,7 +9,7 @@ iniciarSessio();
 $id = filter_var($_GET['id'] ?? null, FILTER_VALIDATE_INT, ['options' => ['min_range' => 1]]);
 if ($id === false) {
     posarFlash('error', 'L\'identificador del build no és vàlid.');
-    header('Location: /');
+    header('Location: ' . url('/'));
     exit;
 }
 
@@ -24,7 +24,7 @@ try {
 
 if ($article === false) {
     posarFlash('error', 'No s\'ha trobat el build.');
-    header('Location: /');
+    header('Location: ' . url('/'));
     exit;
 }
 

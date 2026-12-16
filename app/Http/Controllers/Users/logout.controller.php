@@ -8,5 +8,5 @@ require_once __DIR__ . '/../../../Core/auth.php';
 iniciarSessio();
 tancarSessioUsuari();
 
-header('Location: /');
+header('Location: ' . url('/'));
 exit;

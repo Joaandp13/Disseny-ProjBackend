@@ -21,7 +21,7 @@ Aplicació web per consultar i gestionar **builds de 4 personatges** de Genshin 
 
 ## Base de dades
 
-Base de dades: `backendjoandiaz`.
+Base de dades: `backend_joan_diaz`.
 
 - `usuaris`: `id`, `usermail`, `username`, `password`, `admin`, `oauth_provider`, `oauth_uid`, `remember_token`, `reset_token`, `reset_expiry`.
 - `personatges` (catàleg reutilitzable):
@@ -71,6 +71,8 @@ El router de `public/index.php`, juntament amb els `.htaccess`, centralitza les 
 
 Ha de quedar `index.php`, `.htaccess`, `app/`, `config/`, `database/`, `public/`, `resources/` i `.env.example` directament dins de `htdocs`. Així l'aplicació s'obre amb `http://localhost/`.
 
+També funciona si descomprimixes la carpeta del projecte dins d'una subcarpeta qualsevol (per exemple `htdocs/NF1`): llavors obre `http://localhost/NF1/`. Els enllaços interns, el CSS i les imatges s'adapten sols al nom de la carpeta, així que no cal configurar cap ruta.
+
 ### 2. Arrencar XAMPP
 
 Obrir el panell de control d'XAMPP i prémer **Start** a **Apache** i **MySQL**. Comprovar que phpMyAdmin respon a `http://localhost/phpmyadmin`.
@@ -78,9 +80,11 @@ Obrir el panell de control d'XAMPP i prémer **Start** a **Apache** i **MySQL**.
 ### 3. Crear la base de dades i importar l'esquema
 
 1. A phpMyAdmin, anar a **Databases** → **Create database**.
-2. Nom: `backendjoandiaz`. Collation: `utf8mb4_general_ci`. Prémer **Create**.
-3. Seleccionar la base de dades `backendjoandiaz` a l'arbre de l'esquerra.
+2. Nom: `backend_joan_diaz`. Collation: `utf8mb4_general_ci`. Prémer **Create**.
+3. Seleccionar la base de dades `backend_joan_diaz` a l'arbre de l'esquerra.
 4. Prémer la pestanya **Import** → **Choose File** → seleccionar `database/esquema_complet.sql` → **Import**.
+
+El fitxer inclou `CREATE DATABASE IF NOT EXISTS \`backend_joan_diaz\`` amb collation `utf8mb4_general_ci`, així que també es pot importar directament des de la pestanya **SQL** sense crear la BD abans. En hosting compartit on no es permet `CREATE DATABASE`, crear la BD a mà (passos 1 i 2) i eliminar aquesta línia del fitxer abans d'importar.
 
 El fitxer crea les taules i afegeix els 3 usuaris de prova. Executar-lo sobre una base de dades amb dades existents intentaria recrear les taules i repetir els usuaris.
 
@@ -117,7 +121,7 @@ Copiar `.env.example` a `.env` a l'arrel del projecte i ajustar com a mínim:
 APP_URL=http://localhost
 DB_HOST=127.0.0.1
 DB_PORT=3306
-DB_NAME=backendjoandiaz
+DB_NAME=backend_joan_diaz
 DB_USER=root
 DB_PASS=
 DB_CHARSET=utf8mb4
@@ -125,9 +129,11 @@ DB_CHARSET=utf8mb4
 
 `APP_URL` s'escriu sense barra final. Les claus de GitHub/Discord i de reCAPTCHA es poden deixar buides al principi. Perquè el reCAPTCHA després de 3 fallades funcioni, cal omplir `RECAPTCHA_SITE_KEY` i `RECAPTCHA_SECRET_KEY` amb claus reals de Google.
 
+El repositori no inclou `vendor/`. El funcionament bàsic (registre, login, builds i administració) va bé sense ell, però els botons d'inici de sessió amb GitHub i Discord fan servir Hybridauth: per utilitzar-los cal executar `composer install` a l'arrel del projecte i omplir les claus OAuth a `.env`. Si no s'instal·len les dependències, simplement no cal prémer aquests botons.
+
 ### 7. Provar l'aplicació
 
-1. Obrir `http://localhost/` al navegador.
+1. Obrir `http://localhost/` al navegador (o `http://localhost/<nom-de-la-carpeta>/` si has descomprimit el projecte dins d'una carpeta de `htdocs`).
 2. Entrar amb `lyra_27` / `Passw0rd` o amb un altre usuari del fitxer de prova.
 3. Revisar la portada i la fitxa d'un build. El selector d'ordre ofereix `Date` (recents i antics), `A-Z` i `Z-A`.
 4. Si es fallen 3 vegades l'inici de sessió sense claus de reCAPTCHA configurades, el formulari demanarà el captcha. Tancar el navegador o iniciar una sessió nova, o configurar les claus reals a `.env`.

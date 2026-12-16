@@ -5,7 +5,7 @@ require_once __DIR__ . '/../../../app/Core/auth.php';
 
 // La vista només es carrega des del controlador.
 if (realpath($_SERVER['SCRIPT_FILENAME'] ?? '') === __FILE__) {
-    header('Location: /perfil');
+    header('Location: ' . url('/perfil'));
     exit;
 }
 
@@ -21,10 +21,10 @@ $errors = isset($errors) && is_array($errors) ? $errors : [];
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <title>El meu perfil — Archons Posts</title>
-    <link rel="icon" href="/img/icons/alien-icon.svg" type="image/svg+xml">
+    <link rel="icon" href="<?php echo url('/img/icons/alien-icon.svg'); ?>" type="image/svg+xml">
     <link href="https://fonts.googleapis.com/css2?family=Lilita+One&family=Orbitron:wght@400;500&display=swap" rel="stylesheet">
     <script src="https://cdn.tailwindcss.com"></script>
-    <link rel="stylesheet" href="/css/accessibility.css">
+    <link rel="stylesheet" href="<?php echo url('/css/accessibility.css'); ?>">
     <script>
         tailwind.config = {
             theme: { extend: {
@@ -63,7 +63,7 @@ $errors = isset($errors) && is_array($errors) ? $errors : [];
 
     <section aria-labelledby="dades-perfil" class="mt-6 rounded-xl border border-[#323a6b] bg-panel p-5 sm:p-7">
         <h2 id="dades-perfil" class="text-xl text-gold mb-4">Dades del perfil</h2>
-        <form method="post" action="/perfil">
+        <form method="post" action="<?php echo url('/perfil'); ?>">
             <fieldset class="min-w-0 border-0 p-0 m-0">
                 <legend class="sr-only">Dades del perfil</legend>
                 <input type="hidden" name="accio" value="perfil">
@@ -99,7 +99,7 @@ $errors = isset($errors) && is_array($errors) ? $errors : [];
             </p>
         <?php endif; ?>
 
-        <form method="post" action="/perfil">
+        <form method="post" action="<?php echo url('/perfil'); ?>">
             <fieldset class="min-w-0 border-0 p-0 m-0">
                 <legend class="sr-only"><?php echo $teContrasenyaLocal ? 'Canvi de contrasenya' : 'Establir contrasenya local'; ?></legend>
                 <input type="hidden" name="accio" value="password">
@@ -130,6 +130,6 @@ $errors = isset($errors) && is_array($errors) ? $errors : [];
 
 <?php require __DIR__ . '/../partials/site-footer.php'; ?>
 
-<script src="/js/user-menu.js"></script>
+<script src="<?php echo url('/js/user-menu.js'); ?>"></script>
 </body>
 </html>

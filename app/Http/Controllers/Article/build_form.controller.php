@@ -10,7 +10,7 @@ iniciarSessio();
 $usuariId = idUsuariActual();
 if ($usuariId === null) {
     posarFlash('error', 'Has d\'iniciar sessió per gestionar builds.');
-    header('Location: /login');
+    header('Location: ' . url('/login'));
     exit;
 }
 
@@ -22,7 +22,7 @@ if (isset($_GET['id'])) {
     $id = filter_var($_GET['id'], FILTER_VALIDATE_INT, ['options' => ['min_range' => 1]]);
     if ($id === false) {
         posarFlash('error', 'L\'identificador del build no és vàlid.');
-        header('Location: /');
+        header('Location: ' . url('/'));
         exit;
     }
 
@@ -30,7 +30,7 @@ if (isset($_GET['id'])) {
     $article = $model->cercarPerId((int) $id);
     if ($article === false || !$model->esPropietari((int) $id, $usuariId)) {
         posarFlash('error', 'No s\'ha trobat el build o no ets el seu autor.');
-        header('Location: /');
+        header('Location: ' . url('/'));
         exit;
     }
     $edicio = true;

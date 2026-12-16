@@ -4,7 +4,7 @@ require_once __DIR__ . '/../../../app/Core/auth.php';
 
 // La vista només es carrega des del controlador.
 if (realpath($_SERVER['SCRIPT_FILENAME'] ?? '') === __FILE__) {
-    header('Location: /recuperar');
+    header('Location: ' . url('/recuperar'));
     exit;
 }
 ?>
@@ -14,10 +14,10 @@ if (realpath($_SERVER['SCRIPT_FILENAME'] ?? '') === __FILE__) {
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <title>Recuperar contrasenya · Archons Posts</title>
-    <link rel="icon" href="/img/icons/alien-icon.svg" type="image/svg+xml">
+    <link rel="icon" href="<?php echo url('/img/icons/alien-icon.svg'); ?>" type="image/svg+xml">
     <link href="https://fonts.googleapis.com/css2?family=Lilita+One&family=Orbitron:wght@400;500&display=swap" rel="stylesheet">
     <script src="https://cdn.tailwindcss.com"></script>
-    <link rel="stylesheet" href="/css/accessibility.css">
+    <link rel="stylesheet" href="<?php echo url('/css/accessibility.css'); ?>">
     <script>
         tailwind.config = {
             theme: { extend: {
@@ -35,8 +35,8 @@ if (realpath($_SERVER['SCRIPT_FILENAME'] ?? '') === __FILE__) {
 <a href="#main" class="skip-link">Vés al contingut principal</a>
 
 <header>
-    <a href="/" aria-label="Archons Posts — Inici" class="flex items-center gap-3 text-gold">
-        <span aria-hidden="true" class="block w-8 h-9 bg-gold" style="-webkit-mask: url('/img/icons/alien-icon.svg') center / contain no-repeat; mask: url('/img/icons/alien-icon.svg') center / contain no-repeat;"></span>
+    <a href="<?php echo url('/'); ?>" aria-label="Archons Posts — Inici" class="flex items-center gap-3 text-gold">
+        <span aria-hidden="true" class="block w-8 h-9 bg-gold" style="-webkit-mask: url('<?php echo url('/img/icons/alien-icon.svg'); ?>') center / contain no-repeat; mask: url('<?php echo url('/img/icons/alien-icon.svg'); ?>') center / contain no-repeat;"></span>
         <span class="font-logo text-2xl tracking-wider">ARCHONS POSTS</span>
     </a>
 </header>
@@ -61,7 +61,7 @@ if (realpath($_SERVER['SCRIPT_FILENAME'] ?? '') === __FILE__) {
     <?php endif; ?>
 
     <?php if ($mode === 'reset'): ?>
-        <form method="post" action="/recuperar">
+        <form method="post" action="<?php echo url('/recuperar'); ?>">
             <input type="hidden" name="token" value="<?php echo htmlspecialchars($token, ENT_QUOTES, 'UTF-8'); ?>">
             <label for="password" class="block mt-3 mb-2 ml-1 text-base text-gold">Contrasenya nova</label>
             <input id="password" name="password" type="password" autocomplete="new-password" required
@@ -75,7 +75,7 @@ if (realpath($_SERVER['SCRIPT_FILENAME'] ?? '') === __FILE__) {
             <button type="submit" class="w-full h-12 mt-8 text-base text-[#1B1B33] bg-gold rounded-full hover:brightness-110">DESA LA CONTRASENYA</button>
         </form>
     <?php else: ?>
-        <form method="post" action="/recuperar">
+        <form method="post" action="<?php echo url('/recuperar'); ?>">
             <label for="email" class="block mt-3 mb-2 ml-1 text-base text-gold">Correu electrònic</label>
             <input id="email" name="email" type="email" autocomplete="email" required
                    placeholder="traveler@example.com"
@@ -84,7 +84,7 @@ if (realpath($_SERVER['SCRIPT_FILENAME'] ?? '') === __FILE__) {
         </form>
     <?php endif; ?>
 
-    <p class="mt-6 text-sm text-center text-muted"><a href="/login" class="text-gold underline underline-offset-2 hover:brightness-110">Torna a l'accés</a></p>
+    <p class="mt-6 text-sm text-center text-muted"><a href="<?php echo url('/login'); ?>" class="text-gold underline underline-offset-2 hover:brightness-110">Torna a l'accés</a></p>
 </main>
 </body>
 </html>

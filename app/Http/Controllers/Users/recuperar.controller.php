@@ -63,7 +63,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
                         password_hash($contrasenya, PASSWORD_DEFAULT)
                     );
                     posarFlash('ok', 'Contrasenya actualitzada. Ja pots iniciar sessió.');
-                    header('Location: /login');
+                    header('Location: ' . url('/login'));
                     exit;
                 }
             }

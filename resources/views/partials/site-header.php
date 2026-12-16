@@ -6,8 +6,8 @@ require_once __DIR__ . '/../../../app/Core/auth.php';
 $autenticat = usuariAutenticat();
 ?>
 <header class="grid grid-cols-[1fr_auto_1fr] items-center px-6 py-3 bg-panel font-logo text-gold">
-    <a href="/" aria-label="Archons Posts — Inici" class="flex items-center gap-2.5 justify-self-start">
-        <span aria-hidden="true" class="block w-[26px] h-[29px] bg-gold" style="-webkit-mask: url('/img/icons/alien-icon.svg') center / contain no-repeat; mask: url('/img/icons/alien-icon.svg') center / contain no-repeat;"></span>
+    <a href="<?php echo url('/'); ?>" aria-label="Archons Posts — Inici" class="flex items-center gap-2.5 justify-self-start">
+        <span aria-hidden="true" class="block w-[26px] h-[29px] bg-gold" style="-webkit-mask: url('<?php echo url('/img/icons/alien-icon.svg'); ?>') center / contain no-repeat; mask: url('<?php echo url('/img/icons/alien-icon.svg'); ?>') center / contain no-repeat;"></span>
         <span class="text-lg tracking-wider hidden sm:inline">ARCHONS POSTS</span>
     </a>
 
@@ -30,31 +30,31 @@ $autenticat = usuariAutenticat();
                 <ul class="absolute right-0 mt-2 min-w-48 rounded-lg border border-[#323a6b] bg-panel p-2 shadow-lg shadow-black/30 z-50"
                     role="menu" aria-label="Menú d'usuari">
                     <li role="none">
-                        <a role="menuitem" href="/perfil" class="block rounded-md px-3 py-2 text-white hover:bg-alt hover:no-underline">
+                        <a role="menuitem" href="<?php echo url('/perfil'); ?>" class="block rounded-md px-3 py-2 text-white hover:bg-alt hover:no-underline">
                             El meu perfil
                         </a>
                     </li>
                     <?php if (esAdminActual()): ?>
                         <li role="none">
-                            <a role="menuitem" href="/usuaris" class="block rounded-md px-3 py-2 text-white hover:bg-alt hover:no-underline">
+                            <a role="menuitem" href="<?php echo url('/usuaris'); ?>" class="block rounded-md px-3 py-2 text-white hover:bg-alt hover:no-underline">
                                 Usuaris
                             </a>
                         </li>
                         <li role="none">
-                            <a role="menuitem" href="/personatges" class="block rounded-md px-3 py-2 text-white hover:bg-alt hover:no-underline">
+                            <a role="menuitem" href="<?php echo url('/personatges'); ?>" class="block rounded-md px-3 py-2 text-white hover:bg-alt hover:no-underline">
                                 Personatges
                             </a>
                         </li>
                     <?php endif; ?>
                     <li role="none" class="mt-1 border-t border-[#323a6b] pt-1">
-                        <a role="menuitem" href="/logout" class="block rounded-md px-3 py-2 text-white hover:bg-alt hover:no-underline">
+                        <a role="menuitem" href="<?php echo url('/logout'); ?>" class="block rounded-md px-3 py-2 text-white hover:bg-alt hover:no-underline">
                             Tanca sessió
                         </a>
                     </li>
                 </ul>
             </details>
         <?php else: ?>
-            <a href="/login" class="hover:underline">Login</a> or <a href="/register" class="hover:underline">Register</a>
+            <a href="<?php echo url('/login'); ?>" class="hover:underline">Login</a> or <a href="<?php echo url('/register'); ?>" class="hover:underline">Register</a>
         <?php endif; ?>
     </nav>
 </header>

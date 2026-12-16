@@ -1,6 +1,5 @@
 <IfModule mod_rewrite.c>
     RewriteEngine On
-    RewriteBase /
 
     # Bloquejar fitxers sensibles
     RewriteRule (^|/)\.env($|\.) - [F,L,NC]
@@ -15,15 +14,15 @@
     # Evitar bucles si ja apunta a public/
     RewriteRule ^public/ - [L]
 
-    # Servir fitxers estàtics existents dins de public/
-    RewriteCond %{DOCUMENT_ROOT}/public%{REQUEST_URI} -f
-    RewriteRule ^(.*)$ public/$1 [L]
+    # Recursos estatics: servir-los des de public/ sigui quina sigui la carpeta del projecte
+    RewriteRule ^(.*\.(?:css|js|png|jpe?g|gif|svg|webp|ico|woff2?|ttf|map|txt))$ public/$1 [L,NC]
 
     # La resta va al front controller
-    RewriteRule ^ public/index.php [L]
+    RewriteCond %{REQUEST_FILENAME} !-f
+    RewriteRule ^ public/index.php [L,QSA]
 </IfModule>
 
-# Protecció bàsica si mod_rewrite no està disponible
+# Proteccio basica si mod_rewrite no esta disponible
 <FilesMatch "(^\.env|^composer\.(json|lock)$|^\.gitignore$)">
     <IfModule mod_authz_core.c>
         Require all denied

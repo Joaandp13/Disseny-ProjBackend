@@ -5,7 +5,7 @@ require_once __DIR__ . '/../../../app/Core/format.php';
 
 // La vista només es carrega des del controlador.
 if (realpath($_SERVER['SCRIPT_FILENAME'] ?? '') === __FILE__) {
-    header('Location: /');
+    header('Location: ' . url('/'));
     exit;
 }
 
@@ -13,7 +13,7 @@ $flash = treureFlash();
 
 /** Enllaç a una pàgina de la paginació conservant els filtres actius. */
 $urlPagina = static function (int $numero) use ($queryBase): string {
-    return '/?' . ($queryBase !== '' ? $queryBase . '&' : '') . 'page=' . $numero;
+    return url('/?' . ($queryBase !== '' ? $queryBase . '&' : '') . 'page=' . $numero);
 };
 ?>
 <!DOCTYPE html>
@@ -23,11 +23,11 @@ $urlPagina = static function (int $numero) use ($queryBase): string {
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <title>Archons Posts</title>
-    <link rel="icon" href="/img/icons/alien-icon.svg" type="image/svg+xml">
+    <link rel="icon" href="<?php echo url('/img/icons/alien-icon.svg'); ?>" type="image/svg+xml">
     <link href="https://fonts.googleapis.com/css2?family=Lilita+One&family=Orbitron:wght@400;500&display=swap"
         rel="stylesheet">
     <script src="https://cdn.tailwindcss.com"></script>
-    <link rel="stylesheet" href="/css/accessibility.css">
+    <link rel="stylesheet" href="<?php echo url('/css/accessibility.css'); ?>">
     <script>
         tailwind.config = {
             theme: {
@@ -59,13 +59,13 @@ $urlPagina = static function (int $numero) use ($queryBase): string {
             class="grid grid-cols-1 sm:grid-cols-2 lg:flex lg:flex-col gap-4 lg:gap-7 lg:pt-16">
             <h2 class="col-span-full text-sm text-gold lg:-mb-2">Current Banners</h2>
             <div class="aspect-[130/72] overflow-hidden rounded-sm bg-gradient-to-br from-[#2c3468] to-[#4a3a2a]">
-                <img src="/img/banners/banner-1.png" alt="Current banner 1 of 3" class="w-full h-full object-cover">
+                <img src="<?php echo url('/img/banners/banner-1.png'); ?>" alt="Current banner 1 of 3" class="w-full h-full object-cover">
             </div>
             <div class="aspect-[130/72] overflow-hidden rounded-sm bg-gradient-to-br from-[#2c3468] to-[#4a3a2a]">
-                <img src="/img/banners/banner-2.png" alt="Current banner 2 of 3" class="w-full h-full object-cover">
+                <img src="<?php echo url('/img/banners/banner-2.png'); ?>" alt="Current banner 2 of 3" class="w-full h-full object-cover">
             </div>
             <div class="aspect-[130/72] overflow-hidden rounded-sm bg-gradient-to-br from-[#2c3468] to-[#4a3a2a]">
-                <img src="/img/banners/banner-3.png" alt="Current banner 3 of 3" class="w-full h-full object-cover">
+                <img src="<?php echo url('/img/banners/banner-3.png'); ?>" alt="Current banner 3 of 3" class="w-full h-full object-cover">
             </div>
         </aside>
 
@@ -76,7 +76,7 @@ $urlPagina = static function (int $numero) use ($queryBase): string {
             <?php if ($esAutenticat): ?>
                 <div class="mb-3 flex items-center justify-end gap-3 text-xs text-gold">
                     <span><?php echo htmlspecialchars('Hola, ' . nomUsuariActual(), ENT_QUOTES, 'UTF-8'); ?></span>
-                    <a href="/build-form"
+                    <a href="<?php echo url('/build-form'); ?>"
                         class="rounded-full border border-gold px-4 py-1 hover:bg-gold hover:text-head focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-gold">Nou
                         build</a>
                 </div>
@@ -89,7 +89,7 @@ $urlPagina = static function (int $numero) use ($queryBase): string {
             <?php endif; ?>
 
             <!-- Filtres funcionals (GET: conserven la paginació) -->
-            <form id="filters-form" action="/" method="get" aria-label="Search builds" class="mb-4">
+            <form id="filters-form" action="<?php echo url('/'); ?>" method="get" aria-label="Search builds" class="mb-4">
                 <fieldset
                     class="grid w-full min-w-0 grid-cols-2 sm:grid-cols-[minmax(0,1.4fr)_minmax(0,1.4fr)_minmax(0,1.4fr)_minmax(0,1fr)_minmax(0,.8fr)] gap-3.5">
                     <legend class="sr-only">Filtra els builds per títol, autor, reacció, rol i ordre</legend>
@@ -204,7 +204,7 @@ $urlPagina = static function (int $numero) use ($queryBase): string {
                                 <img src="<?php echo htmlspecialchars(iconaElement($element), ENT_QUOTES, 'UTF-8'); ?>"
                                     alt="<?php echo htmlspecialchars(nomElement($element), ENT_QUOTES, 'UTF-8'); ?>"
                                     class="h-[22px] w-[22px] shrink-0">
-                                <a href="/build?id=<?php echo (int) $article['id']; ?>"
+                                <a href="<?php echo url('/build?id=' . (int) $article['id']); ?>"
                                     class="after:absolute after:inset-0 after:rounded-xl hover:underline focus:outline-none">
                                     <?php echo htmlspecialchars((string) $article['titol'], ENT_QUOTES, 'UTF-8'); ?>
                                 </a>
@@ -239,9 +239,9 @@ $urlPagina = static function (int $numero) use ($queryBase): string {
                             <?php if ($esAutenticat && (int) ($article['usuari_id'] ?? 0) === (int) $usuariId): ?>
                                 <!-- Només l'autor pot editar/esborrar el seu build -->
                                 <div class="relative z-10 flex items-center gap-3 border-t border-[#323a6b] pt-2 text-xs">
-                                    <a href="/build-form?id=<?php echo (int) $article['id']; ?>"
+                                    <a href="<?php echo url('/build-form?id=' . (int) $article['id']); ?>"
                                         class="text-gold underline underline-offset-2">Edita</a>
-                                    <form method="post" action="/" onsubmit="return confirm('Vols esborrar aquest build?');">
+                                    <form method="post" action="<?php echo url('/'); ?>" onsubmit="return confirm('Vols esborrar aquest build?');">
                                         <input type="hidden" name="action" value="delete">
                                         <input type="hidden" name="id" value="<?php echo (int) $article['id']; ?>">
                                         <button type="submit"
@@ -279,13 +279,13 @@ $urlPagina = static function (int $numero) use ($queryBase): string {
             class="grid grid-cols-1 sm:grid-cols-2 lg:flex lg:flex-col gap-4 lg:gap-7 lg:pt-16">
             <h2 class="col-span-full text-sm text-gold lg:-mb-2">Active Events</h2>
             <div class="aspect-[130/72] overflow-hidden rounded-sm bg-gradient-to-br from-[#2c3468] to-[#4a3a2a]">
-                <img src="/img/events/event-1.png" alt="Active event 1 of 3" class="w-full h-full object-cover">
+                <img src="<?php echo url('/img/events/event-1.png'); ?>" alt="Active event 1 of 3" class="w-full h-full object-cover">
             </div>
             <div class="aspect-[130/72] overflow-hidden rounded-sm bg-gradient-to-br from-[#2c3468] to-[#4a3a2a]">
-                <img src="/img/events/event-2.png" alt="Active event 2 of 3" class="w-full h-full object-cover">
+                <img src="<?php echo url('/img/events/event-2.png'); ?>" alt="Active event 2 of 3" class="w-full h-full object-cover">
             </div>
             <div class="aspect-[130/72] overflow-hidden rounded-sm bg-gradient-to-br from-[#2c3468] to-[#4a3a2a]">
-                <img src="/img/events/event-3.png" alt="Active event 3 of 3" class="w-full h-full object-cover">
+                <img src="<?php echo url('/img/events/event-3.png'); ?>" alt="Active event 3 of 3" class="w-full h-full object-cover">
             </div>
         </aside>
     </main>
@@ -314,7 +314,7 @@ $urlPagina = static function (int $numero) use ($queryBase): string {
             })();
     </script>
     <?php require __DIR__ . '/../partials/site-footer.php'; ?>
-<script src="/js/user-menu.js"></script>
+<script src="<?php echo url('/js/user-menu.js'); ?>"></script>
 </body>
 
 </html>

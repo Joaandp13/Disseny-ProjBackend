@@ -10,7 +10,7 @@ iniciarSessio();
 
 // Un usuari ja autenticat no necessita tornar a iniciar sessió.
 if (usuariAutenticat()) {
-    header('Location: /');
+    header('Location: ' . url('/'));
     exit;
 }
 
@@ -56,7 +56,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
                     $recordar
                 );
                 posarFlash('ok', 'Sessió iniciada correctament. Benvingut/da, ' . $usuariTrobat['username'] . '.');
-                header('Location: /');
+                header('Location: ' . url('/'));
                 exit;
             }
         } catch (PDOException $error) {

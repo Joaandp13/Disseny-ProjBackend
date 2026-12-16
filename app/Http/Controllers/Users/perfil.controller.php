@@ -16,7 +16,7 @@ $usuari = $model->buscarPerId($id);
 if ($usuari === false) {
     tancarSessioUsuari();
     posarFlash('error', 'No s\'ha trobat l\'usuari. Torna a iniciar sessió.');
-    header('Location: /login');
+    header('Location: ' . url('/login'));
     exit;
 }
 
@@ -55,7 +55,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
                 $model->actualitzarPerfil($id, $valors['username'], $valors['email']);
                 $_SESSION['username'] = $valors['username']; // Actualitza el nom visible al menú.
                 posarFlash('ok', 'Perfil actualitzat correctament.');
-                header('Location: /perfil');
+                header('Location: ' . url('/perfil'));
                 exit;
             } catch (PDOException $error) {
                 error_log('Error en actualitzar el perfil: ' . $error->getMessage());
@@ -92,7 +92,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
                 posarFlash('ok', $teContrasenyaLocal
                     ? 'Contrasenya actualitzada correctament.'
                     : 'Contrasenya establerta correctament. Ja pots iniciar sessió també amb el teu correu o nom d\'usuari i contrasenya.');
-                header('Location: /perfil');
+                header('Location: ' . url('/perfil'));
                 exit;
             } catch (PDOException $error) {
                 error_log('Error en canviar la contrasenya: ' . $error->getMessage());

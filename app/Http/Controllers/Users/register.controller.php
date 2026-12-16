@@ -7,7 +7,7 @@ require_once __DIR__ . '/../../../Models/users.model.php';
 iniciarSessio();
 
 if (usuariAutenticat()) {
-    header('Location: /');
+    header('Location: ' . url('/'));
     exit;
 }
 
@@ -66,7 +66,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
 
             if ($model->register_user($valors['username'], $valors['email'], $hash)) {
                 posarFlash('ok', 'Registre completat. Ja pots iniciar sessió.');
-                header('Location: /login');
+                header('Location: ' . url('/login'));
                 exit;
             }
 

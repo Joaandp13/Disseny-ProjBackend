@@ -5,7 +5,7 @@ require_once __DIR__ . '/../../../app/Core/format.php';
 
 // La vista només es carrega des del controlador.
 if (realpath($_SERVER['SCRIPT_FILENAME'] ?? '') === __FILE__) {
-    header('Location: /');
+    header('Location: ' . url('/'));
     exit;
 }
 
@@ -42,10 +42,10 @@ $personatgesTriadors = array_pad(array_slice($personatgesTriadors, 0, 4), 4, 0);
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <title><?php echo $edicio ? 'Edita el build' : 'Nou build'; ?> · Archons Posts</title>
-    <link rel="icon" href="/img/icons/alien-icon.svg" type="image/svg+xml">
+    <link rel="icon" href="<?php echo url('/img/icons/alien-icon.svg'); ?>" type="image/svg+xml">
     <link href="https://fonts.googleapis.com/css2?family=Lilita+One&family=Orbitron:wght@400;500&display=swap" rel="stylesheet">
     <script src="https://cdn.tailwindcss.com"></script>
-    <link rel="stylesheet" href="/css/accessibility.css">
+    <link rel="stylesheet" href="<?php echo url('/css/accessibility.css'); ?>">
     <script>
         tailwind.config = {
             theme: { extend: {
@@ -73,7 +73,7 @@ $personatgesTriadors = array_pad(array_slice($personatgesTriadors, 0, 4), 4, 0);
 
     <h1 class="text-2xl sm:text-3xl text-gold"><?php echo $edicio ? 'Edita el build' : 'Nou build'; ?></h1>
 
-    <form method="post" action="/" class="mt-6 rounded-xl border border-[#323a6b] bg-panel p-5 sm:p-7 space-y-5">
+    <form method="post" action="<?php echo url('/'); ?>" class="mt-6 rounded-xl border border-[#323a6b] bg-panel p-5 sm:p-7 space-y-5">
         <input type="hidden" name="action" value="<?php echo $edicio ? 'update' : 'insert'; ?>">
         <?php if ($edicio): ?>
             <input type="hidden" name="id" value="<?php echo (int) $id; ?>">

@@ -5,7 +5,7 @@ require_once __DIR__ . '/../../../app/Core/format.php';
 
 // La vista només es carrega des del controlador.
 if (realpath($_SERVER['SCRIPT_FILENAME'] ?? '') === __FILE__) {
-    header('Location: /');
+    header('Location: ' . url('/'));
     exit;
 }
 
@@ -17,10 +17,10 @@ $element = (string) ($article['element'] ?? '');
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <title><?php echo htmlspecialchars((string) $article['titol'], ENT_QUOTES, 'UTF-8'); ?> · Archons Posts</title>
-    <link rel="icon" href="/img/icons/alien-icon.svg" type="image/svg+xml">
+    <link rel="icon" href="<?php echo url('/img/icons/alien-icon.svg'); ?>" type="image/svg+xml">
     <link href="https://fonts.googleapis.com/css2?family=Lilita+One&family=Orbitron:wght@400;500&display=swap" rel="stylesheet">
     <script src="https://cdn.tailwindcss.com"></script>
-    <link rel="stylesheet" href="/css/accessibility.css">
+    <link rel="stylesheet" href="<?php echo url('/css/accessibility.css'); ?>">
     <script>
         tailwind.config = {
             theme: { extend: {
@@ -99,8 +99,8 @@ $element = (string) ($article['element'] ?? '');
 
         <?php if ($esPropietari): ?>
             <div class="mt-4 flex items-center gap-3 text-xs">
-                <a href="/build-form?id=<?php echo (int) $article['id']; ?>" class="rounded-full border border-gold px-4 py-1 text-gold hover:bg-gold hover:text-head focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-gold">Edita</a>
-                <form method="post" action="/" onsubmit="return confirm('Vols esborrar aquest build?');">
+                <a href="<?php echo url('/build-form?id=' . (int) $article['id']); ?>" class="rounded-full border border-gold px-4 py-1 text-gold hover:bg-gold hover:text-head focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-gold">Edita</a>
+                <form method="post" action="<?php echo url('/'); ?>" onsubmit="return confirm('Vols esborrar aquest build?');">
                     <input type="hidden" name="action" value="delete">
                     <input type="hidden" name="id" value="<?php echo (int) $article['id']; ?>">
                     <button type="submit" class="rounded-full border border-[#e08a8a] px-4 py-1 text-[#e08a8a] hover:bg-[#e08a8a] hover:text-bg focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#e08a8a]">Esborra</button>
@@ -109,7 +109,7 @@ $element = (string) ($article['element'] ?? '');
         <?php endif; ?>
     </article>
 
-    <p class="mt-5 text-xs text-muted"><a href="/" class="text-gold underline underline-offset-2">&larr; Torna a la llista de builds</a></p>
+    <p class="mt-5 text-xs text-muted"><a href="<?php echo url('/'); ?>" class="text-gold underline underline-offset-2">&larr; Torna a la llista de builds</a></p>
 </main>
 
 <?php require __DIR__ . '/../partials/site-footer.php'; ?>

@@ -9,7 +9,7 @@ iniciarSessio();
 
 if (!esAdminActual()) {
     posarFlash('error', 'Només un administrador pot gestionar el catàleg de personatges.');
-    header('Location: /');
+    header('Location: ' . url('/'));
     exit;
 }
 
@@ -149,7 +149,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
         posarFlash('ok', $missatge);
     }
 
-    header('Location: /personatges');
+    header('Location: ' . url('/personatges'));
     exit;
 }
 
