@@ -1,4 +1,5 @@
 <?php
+//Joan Díaz Pérez - DAW2
 /**
  * Front controller / router simple.
  * Totes les peticions no estàtiques passen per aquí (veure .htaccess).

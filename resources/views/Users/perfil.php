@@ -1,4 +1,5 @@
 <?php
+//Joan Díaz Pérez - DAW2
 // Vista del perfil: formularis per editar dades i canviar/establir contrasenya.
 require_once __DIR__ . '/../../../app/Core/auth.php';
 

@@ -1,4 +1,5 @@
 <?php
+//Joan Díaz Pérez - DAW2
 /**
  * Script d'importació del catàleg de personatges (icones rodones).
  *

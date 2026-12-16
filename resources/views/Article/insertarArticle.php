@@ -1,4 +1,5 @@
 <?php
+//Joan Díaz Pérez - DAW2
 if (realpath($_SERVER['SCRIPT_FILENAME'] ?? '') === __FILE__) {
     header('Location: /');
     exit;

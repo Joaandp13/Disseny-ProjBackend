@@ -1,4 +1,5 @@
 <?php
+//Joan Díaz Pérez - DAW2
 // Consultes d'usuaris: autenticació, perfil, recordatori i recuperació de contrasenya.
 require_once __DIR__ . '/../Core/db_conn.php';
 

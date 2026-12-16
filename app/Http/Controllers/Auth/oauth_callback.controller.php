@@ -1,4 +1,5 @@
 <?php
+//Joan Díaz Pérez - DAW2
 /**
  * Callback OAuth: recibe la respuesta del proveedor, crea/vincula el usuario
  * y abre la sesión local de NF1.

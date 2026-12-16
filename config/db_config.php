@@ -1,5 +1,6 @@
-
-<?php/*
+<?php
+//Joan Díaz Pérez - DAW2
+/*
 return [
 
     'host' => 'localhost',

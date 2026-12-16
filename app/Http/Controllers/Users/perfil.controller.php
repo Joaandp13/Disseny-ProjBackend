@@ -1,4 +1,5 @@
 <?php
+//Joan Díaz Pérez - DAW2
 // Controlador del perfil: mostra i desa les dades de l'usuari autenticat.
 require_once __DIR__ . '/../../../Core/auth.php';
 require_once __DIR__ . '/../../../Core/validacio.php';

@@ -1,4 +1,5 @@
 <?php
+//Joan Díaz Pérez - DAW2
 /**
  * Inicia el flujo OAuth con un proveedor soportado (de momento, GitHub y Discord).
  */

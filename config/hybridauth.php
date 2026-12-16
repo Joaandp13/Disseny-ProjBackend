@@ -1,4 +1,5 @@
 <?php
+//Joan Díaz Pérez - DAW2
 
 $autoload = __DIR__ . '/../vendor/autoload.php';
 if (is_file($autoload)) {

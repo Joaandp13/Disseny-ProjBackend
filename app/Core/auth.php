@@ -1,4 +1,5 @@
 <?php
+//Joan Díaz Pérez - DAW2
 /** Temps màxim d'inactivitat permès (40 minuts). */
 define('NF1_SESSIO_SEGONS', 2400);
 

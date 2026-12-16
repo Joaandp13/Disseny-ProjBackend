@@ -1,4 +1,5 @@
 <?php
+//Joan Díaz Pérez - DAW2
 // Vista d'administració d'usuaris: llistat i acció d'esborrar.
 require_once __DIR__ . '/../../../app/Core/auth.php';
 

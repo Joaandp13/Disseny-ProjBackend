@@ -1,4 +1,5 @@
 <?php
+//Joan Díaz Pérez - DAW2
 // Capçalera compartida: logo, navegació i menú d'usuari.
 require_once __DIR__ . '/../../../app/Core/auth.php';
 

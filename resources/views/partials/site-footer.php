@@ -1,4 +1,5 @@
 <?php
+//Joan Díaz Pérez - DAW2
 ?>
 <footer class="border-t border-[#323a6b] bg-panel px-5 py-7 text-sm text-muted">
     <div class="mx-auto flex max-w-6xl flex-col items-center justify-between gap-4 sm:flex-row">

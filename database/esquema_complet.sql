@@ -1,14 +1,16 @@
 -- Joan Diaz - NF1
--- Esquema complet de la base de dades backendjoandiaz, generat a partir del
--- volcat de producció.
+-- Esquema complet de la base de dades backendjoandiaz: estructura i dades de prova.
+-- Generat a partir del volcat de producció i dels usuaris de prova.
 --
 -- IMPORTANT:
---  - Aquest fitxer és per crear la base de dades des de zero (sense dades).
+--  - Aquest fitxer és per crear la base de dades des de zero.
 --  - No executar-lo sobre una base de dades que ja conté dades llevat que
---    vulguis recrear totes les taules.
+--    vulguis recrear totes les taules i repetir els usuaris de prova.
 --  - No inclou CREATE DATABASE perquè el distribuïdor no ho permet.
 --  - S'ha conservat el charset/collation del volcat original, inclòs
 --    utf8mb3_uca1400_ai_ci a article_personatge.
+--  - Els 3 usuaris de prova tenen la contrasenya Passw0rd; sol_84 és
+--    administrador (admin = 1) i els altres dos són usuaris normals.
 
 SET SQL_MODE = "NO_AUTO_VALUE_ON_ZERO";
 START TRANSACTION;
@@ -168,6 +170,22 @@ ALTER TABLE `articles`
 ALTER TABLE `article_personatge`
   ADD CONSTRAINT `article_personatge_article_fk` FOREIGN KEY (`article_id`) REFERENCES `articles` (`id`) ON DELETE CASCADE ON UPDATE CASCADE,
   ADD CONSTRAINT `article_personatge_personatge_fk` FOREIGN KEY (`personatge_id`) REFERENCES `personatges` (`id`) ON UPDATE CASCADE;
+
+-- --------------------------------------------------------
+
+--
+-- Dades de prova: 3 usuaris amb la contrasenya Passw0rd.
+-- Els hashes s'han generat amb password_hash('Passw0rd', PASSWORD_DEFAULT)
+-- i es comproven amb password_verify() en iniciar sessió.
+-- sol_84 és administrador (admin = 1); lyra_27 i nyx_31 són usuaris normals.
+--
+
+INSERT INTO `usuaris`
+  (`usermail`, `username`, `password`, `admin`, `oauth_provider`, `oauth_uid`, `remember_token`, `reset_token`, `reset_expiry`)
+VALUES
+  ('lyra27@example.com', 'lyra_27', '$2y$10$FshUNQZsB1MaybNx7pcfneSwAZFNHD.rF6Ek6r6tKcHw3XkPuKeni', 0, NULL, NULL, NULL, NULL, NULL),
+  ('sol84@example.com',  'sol_84',  '$2y$10$wMRB9fPycLgvGaK0SRE8nOf.QF7/CJJtrUijtijiH2ek4SBVIO8q6', 1, NULL, NULL, NULL, NULL, NULL),
+  ('nyx31@example.com',  'nyx_31',  '$2y$10$3tNknu.C0f3gsvVwrUn2UesPqOD9EMa/7/O6ORM25glKsHXMLdWE2', 0, NULL, NULL, NULL, NULL, NULL);
 
 COMMIT;
 

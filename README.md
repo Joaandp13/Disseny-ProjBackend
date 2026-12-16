@@ -39,10 +39,9 @@ Base de dades: `backendjoandiaz`.
 - `articles` (build): `id`, `titol`, `cos`, `usuari_id` (FK a `usuaris`, `ON DELETE SET NULL`), `reaccio`, `rol` (`main-dps`, `sub-dps`, `support`), `dps` (enter), `created_at` (`DEFAULT CURRENT_TIMESTAMP`). L'element no s'emmagatzema: es dedueix del personatge de la posició 1.
 - `article_personatge`: `article_id`, `personatge_id`, `posicio` (1..4). Clau primària `(article_id, posicio)` i clau única `(article_id, personatge_id)`. Les FK fan servir `CASCADE` en esborrar el build i `RESTRICT` en esborrar un personatge en ús.
 
-Fitxers SQL:
+Fitxer SQL:
 
-- `database/backendjoandiaz.sql` — estructura de la base de dades, sense dades.
-- `database/usuaris_demo.sql` — 3 usuaris de prova amb contrasenya `Passw0rd`.
+- `database/esquema_complet.sql` — estructura completa de la base de dades i creació dels 3 usuaris de prova amb contrasenya `Passw0rd`. `sol_84` és administrador (`admin = 1`).
 
 ## Estructura
 
@@ -52,7 +51,7 @@ El projecte fa servir una estructura organitzada amb front controller i router s
 - `app/`: nucli, controladors, models i llibreries.
 - `resources/views/`: vistes PHP.
 - `config/`: configuració de l'aplicació, la base de dades i OAuth.
-- `database/`: els fitxers SQL, `data/` (CSV) i `scripts/` (importador opcional).
+- `database/`: el fitxer SQL, `data/` (CSV) i `scripts/` (importador opcional).
 - `docs/`: documentació del projecte.
 
 El router de `public/index.php`, juntament amb els `.htaccess`, centralitza les rutes, manté la compatibilitat amb URLs antigues i permet el desplegament en hosting compartit (com cdmon), on no es pot canviar el document root. El `.htaccess` de l'arrel envia les peticions cap a `public/` i bloqueja l'accés web a directoris sensibles.
@@ -81,24 +80,21 @@ Obrir el panell de control d'XAMPP i prémer **Start** a **Apache** i **MySQL**.
 1. A phpMyAdmin, anar a **Databases** → **Create database**.
 2. Nom: `backendjoandiaz`. Collation: `utf8mb4_general_ci`. Prémer **Create**.
 3. Seleccionar la base de dades `backendjoandiaz` a l'arbre de l'esquerra.
-4. Prémer la pestanya **Import** → **Choose File** → seleccionar `database/backendjoandiaz.sql` → **Import**.
+4. Prémer la pestanya **Import** → **Choose File** → seleccionar `database/esquema_complet.sql` → **Import**.
 
-El fitxer crea les taules i no inclou dades. Executar-lo sobre una base de dades amb dades existents intentaria recrear les taules.
+El fitxer crea les taules i afegeix els 3 usuaris de prova. Executar-lo sobre una base de dades amb dades existents intentaria recrear les taules i repetir els usuaris.
 
-### 4. Importar els usuaris de prova
+### 4. Usuaris de prova
 
-1. Amb `backendjoandiaz` seleccionada, anar de nou a **Import**.
-2. Seleccionar `database/usuaris_demo.sql` i prémer **Import**.
+L'import del pas anterior ja ha creat aquests usuaris:
 
-Usuaris creats:
+| Usuari | Correu | Contrasenya | Rol |
+|---|---|---|---|
+| `lyra_27` | `lyra27@example.com` | `Passw0rd` | Usuari |
+| `sol_84` | `sol84@example.com` | `Passw0rd` | **Admin** (`admin = 1`) |
+| `nyx_31` | `nyx31@example.com` | `Passw0rd` | Usuari |
 
-| Usuari | Correu | Contrasenya |
-|---|---|---|
-| `lyra_27` | `lyra27@example.com` | `Passw0rd` |
-| `sol_84` | `sol84@example.com` | `Passw0rd` |
-| `nyx_31` | `nyx31@example.com` | `Passw0rd` |
-
-Els tres tenen `admin = 0`. Per provar el catàleg administratiu, canviar `admin` a `1` a la fila de l'usuari desitjat des de phpMyAdmin (taula `usuaris`).
+Entrar amb `sol_84` / `Passw0rd` per accedir a `/personatges` i `/usuaris`. Els altres dos són usuaris normals.
 
 ### 5. Extreure les imatges
 

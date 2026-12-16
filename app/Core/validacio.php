@@ -1,4 +1,5 @@
 <?php
+//Joan Díaz Pérez - DAW2
 /** Valida una adreça electrònica. */
 function correuValid(string $correu): bool
 {

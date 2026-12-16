@@ -1,4 +1,5 @@
 <?php
+//Joan Díaz Pérez - DAW2
 // Classe que crea i retorna la connexió PDO a la BDD
 class Database
 {

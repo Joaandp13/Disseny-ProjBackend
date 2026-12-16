@@ -1,4 +1,5 @@
 <?php
+//Joan Díaz Pérez - DAW2
 /** Elements vàlids, coincidents amb els fitxers img/icons/*_icon.webp. */
 function elementsPermesos(): array
 {

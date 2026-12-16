@@ -1,4 +1,5 @@
 <?php
+//Joan Díaz Pérez - DAW2
 require_once __DIR__ . '/../../../app/Core/auth.php';
 require_once __DIR__ . '/../../../app/Core/format.php';
 

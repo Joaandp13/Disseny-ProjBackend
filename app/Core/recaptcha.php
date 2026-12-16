@@ -1,4 +1,5 @@
 <?php
+//Joan Díaz Pérez - DAW2
 /**
  * Verificació de reCAPTCHA v2 i control d'intents de login.
  */
