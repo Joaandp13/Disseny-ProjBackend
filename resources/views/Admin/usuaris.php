@@ -8,6 +8,7 @@ if (realpath($_SERVER['SCRIPT_FILENAME'] ?? '') === __FILE__) {
     exit;
 }
 
+// Missatge flash (èxit/error) després d'una acció d'administració.
 $flash = treureFlash();
 $errors = isset($errors) && is_array($errors) ? $errors : [];
 $missatge = isset($missatge) && is_string($missatge) ? $missatge : '';

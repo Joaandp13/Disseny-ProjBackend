@@ -30,6 +30,7 @@ $valors = [
     'email' => (string) ($usuari['usermail'] ?? ''),
 ];
 
+// Desa els canvis del perfil o de la contrasenya segons l'acció enviada.
 if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     $accio = textNet($_POST['accio'] ?? 'perfil');
 

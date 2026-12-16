@@ -8,6 +8,7 @@ if (realpath($_SERVER['SCRIPT_FILENAME'] ?? '') === __FILE__) {
     exit;
 }
 
+// Missatge flash (èxit/error) de l'acció anterior, si n'hi ha.
 $flash = treureFlash();
 ?>
 <!DOCTYPE html>

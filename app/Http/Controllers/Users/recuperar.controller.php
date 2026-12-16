@@ -10,6 +10,7 @@ iniciarSessio();
 $errors = [];
 $missatge = '';
 $token = textNet($_GET['token'] ?? null);
+// Mode reset si arriba un token per URL; si no, mode petició de codi.
 $mode = $token !== '' ? 'reset' : 'request';
 
 if ($_SERVER['REQUEST_METHOD'] === 'POST') {
@@ -29,6 +30,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
 
                 // Sempre es mostra el mateix missatge per no revelar quins correus existeixen.
                 if ($usuari !== false) {
+// Genera un token d'un sol ús i en desa només el hash a la BD.
                     $tokenNou = bin2hex(random_bytes(32));
                     $model->desarTokenRecuperacio((int) $usuari['id'], hash('sha256', $tokenNou));
                     $errorCorreu = enviarCorreuRecuperacio($email, $tokenNou);

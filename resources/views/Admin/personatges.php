@@ -8,6 +8,7 @@ if (realpath($_SERVER['SCRIPT_FILENAME'] ?? '') === __FILE__) {
     exit;
 }
 
+// Missatge flash (èxit/error) després d'una acció d'administració.
 $flash = treureFlash();
 
 // Personatge en edició (si s'ha fet clic a «Edita») o formulari buit.

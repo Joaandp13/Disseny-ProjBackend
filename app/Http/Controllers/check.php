@@ -1,5 +1,6 @@
 <?php
 //Joan Díaz Pérez - DAW2
+// Endpoint simple per comprovar l'enviament de correu.
 if (realpath($_SERVER['SCRIPT_FILENAME'] ?? '') === __FILE__) {
     header('Location: ../testForm.php');
     exit;

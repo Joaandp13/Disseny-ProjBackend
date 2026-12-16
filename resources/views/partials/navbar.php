@@ -4,6 +4,7 @@ require_once __DIR__ . '/../../../app/Core/auth.php';
 
 $scriptDirectory = str_replace('\\', '/', dirname($_SERVER['SCRIPT_NAME'] ?? '/'));
 $basePath = preg_replace('~/view/(Users|Article)$~', '', rtrim($scriptDirectory, '/'));
+// Navegació bàsica de les pàgines simples.
 $autenticat = usuariAutenticat();
 ?>
 <header class="site-header">

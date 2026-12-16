@@ -21,6 +21,7 @@ $idActual = (int) idUsuariActual();
 
 if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     $action = textNet($_POST['action'] ?? null);
+    // Valida l'ID rebut pel formulari abans de tocar la BD.
     $id = filter_var($_POST['id'] ?? null, FILTER_VALIDATE_INT, ['options' => ['min_range' => 1]]);
 
     if ($action !== 'delete') {

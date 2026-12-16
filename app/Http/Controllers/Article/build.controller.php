@@ -6,7 +6,7 @@ require_once __DIR__ . '/../../../Models/article.model.php';
 
 iniciarSessio();
 
-$id = filter_var($_GET['id'] ?? null, FILTER_VALIDATE_INT, ['options' => ['min_range' => 1]]);
+// Valida l'ID rebut per query string abans de consultar la BD.
 if ($id === false) {
     posarFlash('error', 'L\'identificador del build no és vàlid.');
     header('Location: ' . url('/'));
@@ -16,6 +16,7 @@ if ($id === false) {
 $article = false;
 $model = new Article();
 try {
+    // Carrega la build i els seus 4 personatges per mostrar la fitxa.
     $article = $model->cercarPerId((int) $id);
 } catch (PDOException $error) {
     error_log($error->getMessage());

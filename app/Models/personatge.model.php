@@ -8,6 +8,7 @@ class Personatge
 
     public function __construct()
     {
+        // Obté la connexió PDO compartida.
         $this->db = Database::getConnexio();
     }
 

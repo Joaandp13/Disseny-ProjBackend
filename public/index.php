@@ -10,10 +10,12 @@ define('VIEWS_PATH', BASE_PATH . '/resources/views');
 define('CONFIG_PATH', BASE_PATH . '/config');
 
 $autoload = BASE_PATH . '/vendor/autoload.php';
+// Carrega les dependències de Composer si existeixen (Hybridauth, Dotenv, etc.).
 if (is_file($autoload)) {
     require_once $autoload;
 }
 
+// Carrega variables del .env; safeLoad() no falla si el fitxer no existeix.
 if (class_exists(Dotenv\Dotenv::class)) {
     Dotenv\Dotenv::createImmutable(BASE_PATH)->safeLoad();
 }
@@ -37,6 +39,7 @@ if ($prefix === '/' || $prefix === '.') {
 
 define('BASE_URL', $prefix);
 
+// Genera URLs amb el prefix correcte per funcionar a l'arrel o dins d'una subcarpeta.
 if (!function_exists('url')) {
     function url(string $path = '/'): string
     {
@@ -94,6 +97,7 @@ if (isset($legacyRedirects[$uri])) {
     exit;
 }
 
+// Busca el controlador de la ruta i l'executa; si no existeix, retorna 404.
 $key = $method . ' ' . $uri;
 if (isset($routes[$key])) {
     require BASE_PATH . '/' . $routes[$key];

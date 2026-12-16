@@ -9,6 +9,7 @@ if (realpath($_SERVER['SCRIPT_FILENAME'] ?? '') === __FILE__) {
     exit;
 }
 
+// Missatge flash (èxit/error) després d'editar o esborrar.
 $flash = treureFlash();
 $element = (string) ($article['element'] ?? '');
 ?><!DOCTYPE html>

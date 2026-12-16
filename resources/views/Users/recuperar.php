@@ -2,6 +2,9 @@
 //Joan Díaz Pérez - DAW2
 require_once __DIR__ . '/../../../app/Core/auth.php';
 
+// Missatge flash (èxit/error) del procés de recuperació.
+$flash = treureFlash();
+
 // La vista només es carrega des del controlador.
 if (realpath($_SERVER['SCRIPT_FILENAME'] ?? '') === __FILE__) {
     header('Location: ' . url('/recuperar'));

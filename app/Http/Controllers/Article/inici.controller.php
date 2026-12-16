@@ -58,6 +58,7 @@ try {
     $articles = $model->returnPage($art_ppagina, $offset, $filtres);
 } catch (PDOException $error) {
     error_log($error->getMessage());
+    // Error de BD: es mostra un missatge flash i la pàgina continua buida.
     posarFlash('error', 'No s\'han pogut carregar els builds.');
 }
 

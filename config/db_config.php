@@ -1,5 +1,6 @@
 <?php
 //Joan Díaz Pérez - DAW2
+// Plantilla antiga; la connexi? real es fa amb .env a app/Core/db_conn.php.
 /*
 return [
 

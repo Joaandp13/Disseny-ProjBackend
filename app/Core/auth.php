@@ -32,7 +32,7 @@ function iniciarSessio(): void
         session_start();
     }
 
-    // Si no hi ha sessió autenticada, provem la cookie "Recorda'm".
+    // Si no hi ha sessió activa, intenta restaurar-la des de la cookie "Recorda'm".
     if (!isset($_SESSION['user_id']) && !empty($_COOKIE[NF1_COOKIE_RECORDATORI])) {
         $cookie = (string) $_COOKIE[NF1_COOKIE_RECORDATORI];
         $parts = explode(':', $cookie, 2);
@@ -72,6 +72,7 @@ function usuariAutenticat(): bool
         return false;
     }
 
+    // La sessió caduca per inactivitat; si s'ha superat el límit, es tanca.
     if (time() - (int) $_SESSION['last_activity'] > NF1_SESSIO_SEGONS) {
         tancarSessioUsuari();
         return false;
@@ -105,6 +106,7 @@ function esAdminActual(): bool
  */
 function iniciarSessioUsuari(int $id, string $username, int $admin, bool $recordar): void
 {
+    // Regenera l'ID de sessió per evitar fixació de sessió després del login.
     session_regenerate_id(true);
 
     $_SESSION['user_id'] = $id;
@@ -112,6 +114,7 @@ function iniciarSessioUsuari(int $id, string $username, int $admin, bool $record
     $_SESSION['admin'] = $admin;
     $_SESSION['last_activity'] = time();
 
+    // Si l'usuari marca "Recorda'm", es desa un token persistent a la BD i a la cookie.
     if ($recordar) {
         require_once __DIR__ . '/../Models/users.model.php';
 
@@ -159,6 +162,7 @@ function tancarSessioUsuari(): void
         }
     }
 
+    // Buida les dades de sessió i elimina també la cookie "Recorda'm".
     $_SESSION = [];
     esborrarCookieRecordatori();
 

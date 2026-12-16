@@ -7,6 +7,7 @@ require_once __DIR__ . '/../../../Models/personatge.model.php';
 
 iniciarSessio();
 
+// Només l'administrador pot gestionar el catàleg de personatges.
 if (!esAdminActual()) {
     posarFlash('error', 'Només un administrador pot gestionar el catàleg de personatges.');
     header('Location: ' . url('/'));
@@ -30,6 +31,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
         $errors[] = 'L\'identificador del personatge no és vàlid.';
     }
 
+    // No s'esborra un personatge si encara està assignat a algun build.
     if ($action === 'delete' && $id !== false && $errors === []) {
         if ($model->esEnUs((int) $id)) {
             $errors[] = 'Aquest personatge encara apareix en algun build i no es pot esborrar.';

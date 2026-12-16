@@ -31,6 +31,7 @@ function recaptchaSiteKey(): string
  */
 function verificarRecaptcha(string $response, ?string $ip = null): bool
 {
+    // Llegeix la clau secreta del .env; si falta, no es pot verificar.
     $secret = $_ENV['RECAPTCHA_SECRET_KEY'] ?? getenv('RECAPTCHA_SECRET_KEY') ?: '';
     $secret = is_string($secret) ? trim($secret) : '';
     $response = trim($response);
@@ -47,6 +48,7 @@ function verificarRecaptcha(string $response, ?string $ip = null): bool
         $payload['remoteip'] = $ip;
     }
 
+    // Envia el token rebut al formulari a l'API de verificació de Google.
     $ch = curl_init('https://www.google.com/recaptcha/api/siteverify');
     if ($ch === false) {
         return false;

@@ -45,7 +45,7 @@ class Users
         return $stmt->fetch();
     }
 
-    // Crea un usuari nou amb la contrasenya ja encriptada.
+    // Crea un usuari nou amb la contrasenya ja encriptada (admin = 0 per defecte).
     public function register_user(string $username, string $email, string $passwordHash): bool
     {
         $stmt = $this->db->prepare(

@@ -3,6 +3,7 @@
 // Capçalera compartida: logo, navegació i menú d'usuari.
 require_once __DIR__ . '/../../../app/Core/auth.php';
 
+// Mostra opcions diferents segons si hi ha sessió iniciada.
 $autenticat = usuariAutenticat();
 ?>
 <header class="grid grid-cols-[1fr_auto_1fr] items-center px-6 py-3 bg-panel font-logo text-gold">

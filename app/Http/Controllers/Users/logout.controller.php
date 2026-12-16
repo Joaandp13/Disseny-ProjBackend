@@ -6,6 +6,7 @@
 require_once __DIR__ . '/../../../Core/auth.php';
 
 iniciarSessio();
+// Tanca la sessió i elimina la cookie "Recorda'm".
 tancarSessioUsuari();
 
 header('Location: ' . url('/'));

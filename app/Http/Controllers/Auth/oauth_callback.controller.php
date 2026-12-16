@@ -24,6 +24,7 @@ unset($_SESSION['nf1_oauth_provider']);
 $config = require __DIR__ . '/../../../../config/hybridauth.php';
 
 try {
+    // Hybridauth valida la resposta del proveïdor i retorna el perfil.
     $hybridauth = new Hybridauth\Hybridauth($config);
     $adapter = $hybridauth->authenticate($provider);
     $profile = $adapter->getUserProfile();
@@ -49,7 +50,7 @@ try {
 
     $users = new Users();
 
-    // 1) ¿Ya existe este usuario OAuth?
+    // Comprova si aquest usuari OAuth ja existeix.
     $usuari = $users->buscarPerOAuth($provider, $uid);
 
     if ($usuari === false) {

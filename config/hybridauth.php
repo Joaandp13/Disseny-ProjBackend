@@ -1,6 +1,7 @@
 <?php
 //Joan Díaz Pérez - DAW2
 
+// Carrega autoload i .env perquè Hybridauth pugui llegir les claus OAuth.
 $autoload = __DIR__ . '/../vendor/autoload.php';
 if (is_file($autoload)) {
     require_once $autoload;

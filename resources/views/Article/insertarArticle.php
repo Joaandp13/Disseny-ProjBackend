@@ -1,5 +1,6 @@
 <?php
 //Joan Díaz Pérez - DAW2
+// Vista antiga d'inserci? (el formulari principal ?s formBuild.php).
 if (realpath($_SERVER['SCRIPT_FILENAME'] ?? '') === __FILE__) {
     header('Location: ' . url('/'));
     exit;

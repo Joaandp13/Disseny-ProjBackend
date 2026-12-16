@@ -8,7 +8,9 @@ class Database
 
     public static function getConnexio(): PDO
     {
+        // Singleton: reutilitza la mateixa connexió PDO durant tota la petició.
         if (self::$connexio === null) {
+            // Llegeix les credencials del .env; si falten, usa valors per defecte de XAMPP.
             $host = (string) ($_ENV['DB_HOST'] ?? getenv('DB_HOST') ?: 'localhost');
             $port = (string) ($_ENV['DB_PORT'] ?? getenv('DB_PORT') ?: '3306');
             $name = (string) ($_ENV['DB_NAME'] ?? getenv('DB_NAME') ?: 'backend_joan_diaz');

@@ -8,6 +8,7 @@ require_once __DIR__ . '/../../../Models/personatge.model.php';
 
 iniciarSessio();
 
+// Només usuaris autenticats poden crear, editar o esborrar builds.
 $usuariId = idUsuariActual();
 if ($usuariId === null) {
     posarFlash('error', 'Has d\'iniciar sessió per gestionar builds.');
@@ -129,7 +130,7 @@ if ($errors === []) {
     }
 }
 
-// Errors: conservem les dades del formulari i tornem al formulari.
+// Patró PRG: en cas d'error es guarden dades i es redirigeix al formulari.
 if ($errors !== []) {
     $_SESSION['build_old'] = [
         'titol'       => $dades['titol'],

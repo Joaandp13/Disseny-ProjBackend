@@ -19,6 +19,7 @@ function validarRegistro(array $dades, Users $model): array
 {
     $errors = [];
 
+// Neteja i valida cada camp abans de crear l'usuari.
     $username = textNet($dades['username'] ?? null);
     $email = textNet($dades['email'] ?? null);
     $password = is_string($dades['password'] ?? null) ? $dades['password'] : '';
@@ -51,6 +52,7 @@ function validarRegistro(array $dades, Users $model): array
 $errors = [];
 $valors = ['username' => '', 'email' => ''];
 
+// Processa el formulari quan s'envia per POST.
 if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     $valors = [
         'username' => textNet($_POST['username'] ?? null),

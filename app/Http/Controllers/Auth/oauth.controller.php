@@ -8,6 +8,7 @@ require_once __DIR__ . '/../../../../vendor/autoload.php';
 
 iniciarSessio();
 
+// Només s'accepten els proveïdors configurats (whitelist).
 $proveidorsPermesos = ['GitHub','Discord'];
 $provider = (string) ($_GET['provider'] ?? '');
 

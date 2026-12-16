@@ -44,6 +44,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
 
             // Missatge genèric per no revelar si el correu existeix o no.
             if ($usuariTrobat === false || !password_verify($contrasenya, (string) $usuariTrobat['password'])) {
+                // Comptador d'errors en sessió; al llindar s'exigeix reCAPTCHA.
                 $_SESSION['login_attempts'] = ((int) ($_SESSION['login_attempts'] ?? 0)) + 1;
                 $mostrarCaptcha = recaptchaRequerit();
                 $errors[] = 'El nom d\'usuari o la contrasenya no són correctes.';

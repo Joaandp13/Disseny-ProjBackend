@@ -19,6 +19,7 @@ class Article
     /** Construeix la clàusula WHERE compartida per comptar i llistar. */
     private function condicions(array $filtres, ?int $usuariId, array &$params): string
     {
+        // Els valors van a $params per fer-se servir com a prepared statements (PDO).
         $where = [];
 
         if ($usuariId !== null) {

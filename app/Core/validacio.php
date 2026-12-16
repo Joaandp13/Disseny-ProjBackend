@@ -32,7 +32,7 @@ function errorContrasenya(string $contrasenya): ?string
         : 'La contrasenya ha de tenir almenys 8 caràcters, una majúscula, una minúscula i un número.';
 }
 
-/** Neteja un camp de text abans de desar-lo o validar-lo. */
+/** Neteja un camp de text: elimina espais al principi i al final. */
 function textNet(mixed $valor): string
 {
     return is_string($valor) ? trim($valor) : '';

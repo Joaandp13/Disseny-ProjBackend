@@ -7,6 +7,7 @@ require_once __DIR__ . '/../../../Models/personatge.model.php';
 
 iniciarSessio();
 
+// Formulari protegit: cal iniciar sessió per crear o editar builds.
 $usuariId = idUsuariActual();
 if ($usuariId === null) {
     posarFlash('error', 'Has d\'iniciar sessió per gestionar builds.');
@@ -27,6 +28,7 @@ if (isset($_GET['id'])) {
     }
 
     $model = new Article();
+    // Carrega la build existent per omplir el formulari en mode edició.
     $article = $model->cercarPerId((int) $id);
     if ($article === false || !$model->esPropietari((int) $id, $usuariId)) {
         posarFlash('error', 'No s\'ha trobat el build o no ets el seu autor.');
