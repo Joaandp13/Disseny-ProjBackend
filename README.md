@@ -69,7 +69,7 @@ El router de `public/index.php`, juntament amb els `.htaccess`, centralitza les 
 
   Ajusta la ruta a la teva instal·lació d'XAMPP.
 
-Ha de quedar `index.php`, `.htaccess`, `app/`, `config/`, `database/`, `public/`, `resources/` i `.env.example` directament dins de `htdocs`. Així l'aplicació s'obre amb `http://localhost/`.
+Ha de quedar `index.php`, `.htaccess`, `app/`, `config/`, `database/`, `public/`, `resources/` i `.env.example` directament dins de `htdocs`. Així l'aplicació s'obre amb `http://localhost/`. (opcional)
 
 També funciona si descomprimixes la carpeta del projecte dins d'una subcarpeta qualsevol (per exemple `htdocs/NF1`): llavors obre `http://localhost/NF1/`. Els enllaços interns, el CSS i les imatges s'adapten sols al nom de la carpeta, així que no cal configurar cap ruta.
 
